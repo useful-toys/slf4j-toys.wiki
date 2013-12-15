@@ -1,0 +1,1 @@
+Welcome to the slf4j-toys wiki!
