@@ -2,5 +2,16 @@ The **LoggerOutputStream** allows one to conveniently write larger amount do dat
 
 # Use Cases
 
+## Large, multi-line, formatted log messages.
+
+## Reports
+
+## Binary data
+
+## Alternative output channels. 
+
+# Usage
+
+## Examples
 
 
