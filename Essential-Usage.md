@@ -6,23 +6,20 @@ It evidences execution and timing of relevant code. There is only one execution 
 
 Create and start the Meter. Run stuff. Confirm success with ok().
 
-Pros: Minimal coding.
-Cons: On failure (bug or unforeseen condition), no evidence is produced.
-
 	final Meter m1 = MeterFactory.getMeter(logger, "example1").start();
 	// ...
 	// run stuff
 	// ...
 	m1.ok();	
 
+* **Pros:** Minimal coding.
+* **Cons:** On failure (bug or unforeseen condition), no evidence is produced.
+
 ### Measure execution time and report alternative flows
 
 It evidences the execution and timing. There is more that one execution flow, but failures are not expected.
 
 Create and start the Meter. Run some stuff or other, depending on some condition. Confirm success for each possible flow with ok(FlowIdentifier), or with ok() for the default flow.
-
-**Pros:** Little coding. Reports which flow was executed.
-**Cons:** On failure (bug or unforeseen condition), no evidence is produced.
 
 	final Meter m2 = MeterFactory.getMeter(logger, "example2").start();
 	// ...
@@ -36,3 +33,6 @@ Create and start the Meter. Run some stuff or other, depending on some condition
 		// run default stuff
 		m2.ok();
 	}
+
+ * **Pros:** Little coding. Reports which flow was executed.
+ * **Cons:** On failure (bug or unforeseen condition), no evidence is produced.
