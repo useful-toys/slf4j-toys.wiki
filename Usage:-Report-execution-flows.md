@@ -1,4 +1,4 @@
-Essentially, Meter is better described as a coding pattern than a logger framework. This page describes the essential suggested coding patterns. 
+Essentially, Meter is better described as a coding pattern than a logger framework. This page describes coding patterns that report which flow was executed. This patters might be combined with error handling patterns.
 
 ### Just measure execution time
 
