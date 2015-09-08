@@ -38,9 +38,9 @@ The example assumes that the database record is updated if it already exists.
 **Log messages:** (supposing the operation decided to update)
 
 	[main] DEBUG example - Started: example/example2; 24,8us; 1,5MB
-	[main] TRACE example - M{s=3530982f3fef4742b839d600eeb17ff5;c=example;n=example2;p=1;...}
+	[main] TRACE example - M{s=35309...;c=example;n=example2;p=1;...}
 	[main] INFO example - OK [Update]: example/example2; 2,0s; 1,5MB
-	[main] TRACE example - M{s=3530982f3fef4742b839d600eeb17ff5;c=example;n=example2;p=1;r=OK;rf=Update;...}
+	[main] TRACE example - M{s=35309...;c=example;n=example2;p=1;r=OK;rf=Update;...}
 
 ### Reject path
 
@@ -65,3 +65,10 @@ Or, using a try-catch, where the exception is used as _RejectionIdentifier_.
 	} catch (UnauthorizedException e) {
 		m3.reject(e);
 	}
+
+Log messages: (supposing the operation decided to reject)
+
+	[main] DEBUG example - Started: example/operation3; 28,0us; 1,6MB
+	[main] TRACE example - M{s=be937...;c=example;n=operation3;p=1;...}
+	[main] INFO example - REJECT [Unauthorized]: example/operation3; 13,1s; 1,6MB
+	[main] TRACE example - M{s=be937...;c=example;n=operation3;p=1;r=REJECT;rr=Unauthorized...}
