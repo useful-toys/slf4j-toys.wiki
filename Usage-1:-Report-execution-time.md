@@ -1,4 +1,4 @@
-This page suggests coding patterns to measure execution time of an operation. The Meter is not intended for micro-benchmarking as it was not designed for accuracy on individual instructions. The Meter should be user to measure execution time of operations like business logic, data base access, remote calls.
+This page suggests coding patterns to measure execution time of an operation. The Meter is not intended for micro-benchmarking as it was not designed for accuracy on individual instructions. The Meter should be used to measure execution time of operations like business logic, data base access, remote calls.
 
 ### Meter surrounds operation
 
