@@ -24,7 +24,7 @@ Create and start the Meter. Run operation. Confirm success with ok(). Recommende
 	[main] DEBUG example - Started: example/operation; 24,9us; 4,3MB
 	[main] TRACE example - M{s=efa07...;c=example;n=operation;p=2;...}
 	...
-	[Finalizer] ERROR example - Meter finalized but not refused nor confirmed. id=example/operation/2
+	[Finalizer] ERROR example - Meter started and never stopped. id=example/operation/2
 	org.usefultoys.slf4j.meter.Meter$IllegalMeterUsage: Illegal Meter usage.
 
 ### Try-with-resources statement
