@@ -1,5 +1,7 @@
 This page suggests coding patterns to measure execution time of an operation. The Meter is not intended for micro-benchmarking as it was not designed for accuracy on individual instructions. The Meter should be used to measure execution time of operations like business logic, data base access, remote calls.
 
+For simplicity, the examples do not handle reporting failure.
+
 ### Meter surrounds operation
 
 Create and start the Meter. Run operation. Confirm success with ok(). Recommended when nothing is expected to go wrong, or when you just do not care about Meter reporting failure.
