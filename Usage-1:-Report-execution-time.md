@@ -15,14 +15,14 @@ Create and start the Meter. Run operation. Confirm success with ok(). Recommende
 **Log messages on success:**
 
 	[main] DEBUG example - Started: example/operation; 19,3ms; 1,3MB
-	[main] TRACE example - M{s=0cd507d42711409797062fec25af4003;c=example;n=operation;p=1;...}
+	[main] TRACE example - M{s=0cd50...;c=example;n=operation;p=1;...}
 	[main] INFO example - OK: example/operation; 1,1s; 1,5MB
-	[main] TRACE example - M{s=0cd507d42711409797062fec25af4003;c=example;n=operation;p=1;r=OK;...}
+	[main] TRACE example - M{s=0cd50...;c=example;n=operation;p=1;r=OK;...}
 
 **Log messages on failure:** If an exception is thrown, ok() is not called and the meter get "lost".
 
 	[main] DEBUG example - Started: example/operation; 24,9us; 4,3MB
-	[main] TRACE example - M{s=efa07b968c434f81979b90f7c264a4e6;c=example;n=operation;p=2;...}
+	[main] TRACE example - M{s=efa07...;c=example;n=operation;p=2;...}
 	...
 	[Finalizer] ERROR example - Meter finalized but not refused nor confirmed. id=example/operation/2
 	org.usefultoys.slf4j.meter.Meter$IllegalMeterUsage: Illegal Meter usage.
@@ -43,18 +43,18 @@ If stuff fails, execution will leave the try-with-resources statement without ca
 **Log examples of success:**
 
 	[main] DEBUG example - Started: example/operation; 27,5us; 584,7kB
-	[main] TRACE example - M{s=46496522443848e9964d23bc5aaf8422;c=example;n=operation;...}
+	[main] TRACE example - M{s=46496...;c=example;n=operation;...}
 	[main] INFO example - OK: example/operation; 1007,6ms; 768,3kB
-	[main] TRACE example - M{s=46496522443848e9964d23bc5aaf8422;c=example;n=operation;p=3;r=OK;...}
+	[main] TRACE example - M{s=46496...;c=example;n=operation;p=3;r=OK;...}
 
 **Log examples of failure:**
 
 	[main] DEBUG example - Started: example/operation; 28,1us; 769,7kB
-	[main] TRACE example - M{s=0f1963c491ae4aaaab9cd624ae5ff03a;c=example;n=operation;p=4;...}
-	[main] ERROR example - FAIL [org.usefultoys.slf4j.meter.Meter$MeterClosedWithFailure]: example/operation; 504,6ms; 769,7kB
+	[main] TRACE example - M{s=0f1963...;c=example;n=operation;p=4;...}
+	[main] ERROR example - FAIL [MeterClosedWithFailure]: example/operation; 504,6ms; 769,7kB
 		org.usefultoys.slf4j.meter.Meter$MeterClosedWithFailure
 		at org.usefultoys.slf4j.examples.MeasureExecutionTime.example4(MeasureExecutionTime.java:81)
 		at org.usefultoys.slf4j.examples.MeasureExecutionTime.main(MeasureExecutionTime.java:46)
-	[main] TRACE example - M{s=0f1963c491ae4aaaab9cd624ae5ff03a;c=example;n=operation;p=4;r=FAIL;...}
+	[main] TRACE example - M{s=0f1963...;c=example;n=operation;p=4;r=FAIL;...}
 
 
