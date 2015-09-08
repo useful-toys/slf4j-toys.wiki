@@ -4,7 +4,7 @@ For simplicity, the examples do not report failure.
 
 ### Meter surrounds operation
 
-Create and start the Meter. Run operation. Confirm success with ok(). Recommended when nothing is expected to go wrong, or when you just do not care about Meter reporting failure.
+Create and start the Meter. Run operation. Confirm success with ok(). Recommended when nothing is expected to go wrong or when you just do not care about Meter reporting failure.
 
 	final Meter m = MeterFactory.getMeter(logger, "example1").start();
 	// ...
@@ -12,16 +12,14 @@ Create and start the Meter. Run operation. Confirm success with ok(). Recommende
 	// ...
 	m.ok();
 
-**Pros:** Minimal coding. **Cons:** No evidence on failure.
-
-**Log examples of success:**
+**Log messages on success:**
 
 	[main] DEBUG example - Started: example/operation; 19,3ms; 1,3MB
 	[main] TRACE example - M{s=0cd507d42711409797062fec25af4003;c=example;n=operation;p=1;...}
 	[main] INFO example - OK: example/operation; 1,1s; 1,5MB
 	[main] TRACE example - M{s=0cd507d42711409797062fec25af4003;c=example;n=operation;p=1;r=OK;...}
 
-**Log examples of failue:** Eventually, the Meter will report itself as "lost".
+**Log messages on failure:** If an exception is thrown, ok() is not called and the meter get "lost".
 
 	[main] DEBUG example - Started: example/operation; 24,9us; 4,3MB
 	[main] TRACE example - M{s=efa07b968c434f81979b90f7c264a4e6;c=example;n=operation;p=2;...}
@@ -41,8 +39,6 @@ Meter also implements Closeable for compatibility with the try-with-resources st
 	}
 
 If stuff fails, execution will leave the try-with-resources statement without calling ok() and will automatically close the Meter. A "closed" Meter without "ok" is assumed as "failed".
-
-**Pros:** Minimal coding. Benefit of Java 7 try-with-resources statement. **Cons:** Failure evidence does not report the exception.
 
 **Log examples of success:**
 
