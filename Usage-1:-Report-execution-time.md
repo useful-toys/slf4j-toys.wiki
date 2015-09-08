@@ -51,8 +51,8 @@ If stuff fails, execution will leave the try-with-resources statement without ca
 
 	[main] DEBUG example - Started: example/operation; 28,1us; 769,7kB
 	[main] TRACE example - M{s=0f1963...;c=example;n=operation;p=4;...}
-	[main] ERROR example - FAIL [MeterClosedWithFailure]: example/operation; 504,6ms; 769,7kB
-		org.usefultoys.slf4j.meter.Meter$MeterClosedWithFailure
+	[main] ERROR example - FAIL [try-with-resources]: example/operation; 504,6ms; 769,7kB
+		org.usefultoys.slf4j.meter.Meter$TryWithResourcesFailed
 		at org.usefultoys.slf4j.examples.MeasureExecutionTime.example4(MeasureExecutionTime.java:81)
 		at org.usefultoys.slf4j.examples.MeasureExecutionTime.main(MeasureExecutionTime.java:46)
 	[main] TRACE example - M{s=0f1963...;c=example;n=operation;p=4;r=FAIL;...}
