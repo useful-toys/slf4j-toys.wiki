@@ -1,12 +1,8 @@
 This page suggests coding patterns to measure execution time of a piece of code.
 
-The Meter is not intended for micro-benchmarking as it was not designed for accuracy on individual instructions. The Meter should be used to measure execution time of operations like business logic, data base access, remote calls.
-
-For simplicity, following examples do handle exceptions.
-
 ### Meter surrounds operation
 
-Create and start the Meter. Run operation. Confirm success with ok(). Recommended when nothing is expected to go wrong or when you do not care about Meter reporting failure.
+Create and start the Meter. Run operation. Confirm success with ok(). Recommended when no failure is expected or you do not care about.
 
 	final Meter m = MeterFactory.getMeter(logger, "example1").start();
 	// ...
@@ -23,7 +19,7 @@ Create and start the Meter. Run operation. Confirm success with ok(). Recommende
 
 ### Try-with-resources statement
 
-Meter also implements Closeable for compatibility with the try-with-resources statement. Create and start the Meter within a try statement. Run stuff within the try block. Confirm success with ok(). Recommended when you want to measure execution time and want to know about failures.
+Meter implements Closeable for convenience with the try-with-resources statement. Create and start the Meter within a try statement. Run stuff within the try block. Confirm success with ok(). Recommended when no failure is expected or you do not care about the cause.
 
 	try (Meter m1 = MeterFactory.getMeter(logger, "example2").start()) {
 		// ...
@@ -32,4 +28,4 @@ Meter also implements Closeable for compatibility with the try-with-resources st
 		m1.ok();    
 	}
 
-
+The Meter is not intended for micro-benchmarking as it was not designed for accuracy on individual instructions. The Meter should be used to measure execution time of operations like business logic, data base access, remote calls.
