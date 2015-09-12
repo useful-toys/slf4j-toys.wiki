@@ -6,6 +6,8 @@ Context may be any information like input parameters, output parameters, relevan
 
 Create the Meter. Before starting, report input parameters with ctx(). Start the Meter and run stuff. Report relevant outcomes with ctx(). A the end, report output parameters or report values with ctx(), too.
 
+Following example searches for the best date:
+
 	final Meter m = MeterFactory.getMeter(logger, "operation")
 		.ctx("criteria", criteria).start();
 	// Run SQL query using criteria
@@ -13,6 +15,11 @@ Create the Meter. Before starting, report input parameters with ctx(). Start the
 	m.ctx("quantity", count);
 	// Find best fit
 	m.ctx("best", bestResultSet).ok();
+
+A call to ctx() is reported on the next message print to the log:
+
+	[main] DEBUG example - Started: example/operation; 9,2ms; 3,6MB; criteria=Bob
+	[main] INFO example - OK: example/operation; 61,1ms; 3,9MB; quantity=5; best=Alice
 
 ### All together
 
