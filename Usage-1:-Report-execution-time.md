@@ -13,9 +13,7 @@ Create and start the Meter. Run operation. Confirm success with ok(). Recommende
 Log message example:
 
 	[main] DEBUG example - Started: example/operation; 19,3ms; 1,3MB
-	[main] TRACE example - M{s=0cd50...;c=example;n=operation;p=1;...}
 	[main] INFO example - OK: example/operation; 1,1s; 1,5MB
-	[main] TRACE example - M{s=0cd50...;c=example;n=operation;p=1;r=OK;...}
 
 ### Try-with-resources statement
 
