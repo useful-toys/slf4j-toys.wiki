@@ -10,7 +10,7 @@ Create and start the Meter. Run operation. Confirm success with ok(). Recommende
 	// ...
 	m.ok();
 
-**Log message example:**
+Log message example:
 
 	[main] DEBUG example - Started: example/operation; 19,3ms; 1,3MB
 	[main] TRACE example - M{s=0cd50...;c=example;n=operation;p=1;...}
