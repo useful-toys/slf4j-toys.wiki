@@ -4,7 +4,7 @@ We consider failure as a condition that does not belong to your business logic, 
 
 ### Try-with-resources statement
 
-Meter implements Closeable for convenience with the try-with-resources statement. Create and start the Meter within a try statement. Run stuff within the try block. Confirm success with ok(). Recommended when you do not care about the cause.
+Meter implements Closeable for convenience with the try-with-resources statement. Create and start the Meter within a try statement. Run stuff within the try block. Stop the Meter with ok(). Recommended when you do not care about the cause.
 
         try (Meter m = MeterFactory.getMeter(logger, "operation").start()) {
             // ...
