@@ -28,9 +28,9 @@ The log messages will look like:
 
 ### Readability advices
 
-For readability, keys should be short, one-word string identifiers. Any characters is allowed, but characters like parentheses and punctuation are not recommended, as the decrease readability and add complexity to automatic log file parser.
+For readability, keys should be short, one-word string identifiers. Any characters is allowed, but characters like parentheses and punctuation are not recommended, as the decrease readability and add complexity to automatic log file parser. Hifens are more readable that camel-case: prefer "user-id" over "userId".
 
-Values should be short representations of the value or object. By default, the *ctx(...)* method calls *toString()* to render the value representation. Consider that automatic generation of toString() methods is usually very verbose. Prefer implementations that report only relevant attributes. If possible, do not return class name or prefer the simple class name.
+Values should be short representations of the value or object. By default, the `ctx(...)` method calls `toString()` to render the value representation. Automatic generation of `toString()` methods is usually very verbose. Prefer implementations that report only relevant attributes. If possible, do not return class name or prefer the simple class name.
 
 Ideal `toString()` for Meter:
 
@@ -46,7 +46,7 @@ Still reasonable for Meter:
             return this.getClass().getSimpleName()+'{' + "id=" + this.getID() + ", login=" + this.getLogin() + '}';
         }
 
-Not recommended for Meter:
+Not recommended for Meter, it will be difficult to read and will be very difficult to parse:
 
         @Override
         public String toString() {
@@ -57,22 +57,24 @@ Not recommended for Meter:
 
 The context entries are reported at the same order as `ctx()` methods were called. This guarantees that input parameters and initial state are reported before results and final state.
 
-The context stores the string representation generated at the moment `ctx()` method was called. This prevents Meter from keeping internal references and interfering on objects lifecycle and garbage collections. This also guarantees that the context reports the correct state at the moment `ctx()` was called, as the value object may change it's state over time.
+The context stores the string representation generated at the moment `ctx()` method was called. This prevents Meter from keeping internal references and interfering on objects lifecycle and garbage collection. This also guarantees that the context reports the correct state at the moment `ctx()` was called, as the value object may change it's state over time.
 
-A context entry is reported only once, event if the Meter sends more than one message to the logger. For example, if logger level is DEBUG:
+A context entry is reported only once, event if the Meter sends more than one message to the logger. For example, if logger level is DEBUG, `start()` will report a message with all preceding `ctx()` calls and `ok()` will report a message with all remaining `ctx()` calls.
 
 	[main] DEBUG example - Started: example/findBestFit; 9,2ms; 3,6MB; person=Bob
 	[main] INFO example - OK: example/findBestFit; 61,1ms; 3,9MB; quantity=5; best=Alice
 
-But if logger level is INFO:
+But if logger level is INFO, all context is reported on a single message.
 
-	[main] INFO example - OK: example/findBestFit; 61,1ms; 3,9MB; criteria=Bob, quantity=5; best=Alice
+	[main] INFO example - OK: example/findBestFit; 61,1ms; 3,9MB; person=Bob, quantity=5; best=Alice
 
-However, if `ctx()` is called again for the same key after the message was sent, the context entry will be sent again with it's new value.
+However, if `ctx()` is called again for the same key and after the message was sent to logger, the context entry will be reported on the next message with it's updated value.
 
 After calling `ok()`, `reject()` or `fail()`, any further calls to `ctx()` are ignored as no more messages will be sent to logger.
 
-### All together
+### Big example
+
+A usage pattern putting everything together.
 
 	final Meter m = MeterFactory.getMeter(logger, "operationName")
 		.ctx("input1", inputParameter1)
