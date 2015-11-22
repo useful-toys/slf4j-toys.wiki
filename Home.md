@@ -1,57 +1,66 @@
-**SLF4J-TOYS is collection of useful practices that complement SLF4J**
+# What is SLF4J-TOYS?
 
-By adoptying SLF4J-TOYS and its practices, you get in return:
- * Standard, consistent and parsable logger messages that include:
-   * Parameters, result;
-   * Failues, execution flow;
-   * Resource usage;
- * Report data and configuration readably using PrintStream; or dump binary snapshots using OutputStreams;
- * Shorter and more predictable logger names. 
+SLF4J-TOYS is collection of useful practices that complement SLF4J.
+These practices are supported by some classes provided by this java library.
 
-## Standard, consistent and parsable logger messages
+# What is SLF4J-TOYS good for?
 
-*Most logger messages intend telling that an operation of interest succeeded of failed. Some people prefer to log the beginning of the operation, its input and output data or any state that influences the operation. Further, performance concerned people are interested in execution count and time and want to know how system resources were affected by an operation.*
+By adopting SLF4J-TOYS and its practices, you get in return:
+ * Ease monitoring and failure investigation with **clean and organized log files**.
+ * Reduce coding effort with **conventions for consistent logging**. The **Meter** is a log message builder for this purpose.
+ * Get detailed information about your host environment with **configuration and system reports**. The **Watcher** is in charge to report system resources and current configuration.
 
-The **Meter** is a special logger that addresses all these requirements. It produces standard, concise and consistent messages for a clean and organized log file. The messages are human readable and and highlight information that matters. They are also easily parsable for later automated analisys and data mining. A typical message from **Meter** reports execution time and out, the execution flow, relevant input and output data. For unsuccessful operations, the message reports the reason of failure.
+# Tell me more about SLF4J-TOYS
 
-After adopting SLF4J-Toys, your log file would look like:
+## Log file
+
+With SLF4J-TOYS, your log file will look like:
 ```
 [main] INFO dao - OK [Insert]: dao/saveUser; 0,1s; 1,5MB; login=alice; 
 [main] INFO dao - OK [Update]: dao/saveUser; 0,1s; 1,5MB; login=bob; 
 [main] INFO dao - REJECT [Concurrent]: dao/saveUser; 0,1s; 1,5MB; login=bob; 
-[main] INFO dao - FAIL [Out-Of-Quota]: dao/saveUser; 0,1s; 1,5MB
+[main] INFO dao - FAIL [OutOfQuota]: dao/saveUser; 0,1s; 1,5MB
 ```
+Log messages are printed using SLF4J and will follow the message pattern from your logger framework. 
 
-## Shorter and more predictable logger names
+Each message starts with "OK", "REJECT" or "FAIL", which means three possible outcomes of your operation:
+ * "OK" means that the operation completed successfully. Optionally, the word within braces informs which execution path. In the example above, the first operation executed and insert and added a new user to database. The second operation executed and update over an existing user.
+ * "REJECT" means that the operation was not possible. These are conditions foreseen in your business logic or use case. Optionally, the word within braces informs which condition was not met. In the example above, the record was changed by more than one transaction at the same time and was rolled back. No stacktrace is printed, as the condition is not considered a failure.
+ * "FAIL" means that the operation was interrupted by an unexpected exception that should be investigated. The optional word within braces is an alias for the failure's cause. We try to avoid stacktrace when irrelevant. For example, one knows that "file not found" exceptions was thrown by the method that opens a file. But "index out of bound" exceptions require detailed information.
 
-*Modern Java application suffer from what I prefer to call this LOGGER NAMING HELL.
-The convention of logger per class results in an assortment of thousands long, repetitive and boring names.
-They reflect your implementation structure instead of a self-documenting logical organization.
-As result, logger name tend to unpredictable by outsiders who do not know the implementation. 
-Even worse, they imply string constants convention between your implementation and your outside logger configuration. 
-Any refactor breaks existing logger configuration.*
+The message is followed by the operation name, execution time and memory usage after execution.
+Optionally, the message ends with key/pair tuples that describe input data, parameters, output data and other relevant context information.
 
-The **LoggerFactory substitute** promotes a more predictable logger naming convention. 
+## Java code
 
-Instead of letting your package and class names drive your logger hierarchy, 
-I suggest creating a logger hierarchy that relies on features groups, features and operations. 
-For example, instead of _com.company.application.dao.authentication.hibernate.UserDAOImpl_, 
-one could use _persistence.authentication.user_: 
-shorter, more intuitive and does not leak implementation details. 
-The suggested hierarchy is defined over a more predictable structure that probably will not change much from application to application. 
-A refactoring will not harm much any existing logger configuration.
-Names are shorter and self-describing. 
+A typical java code that adheres to SLF4J-TOYS practices looks like:
+```
+final Meter m = MeterFactory.getMeter(LOGGER, "saveUser")
+   .ctx("login", input.getUser().getLogin())
+   .start();
+try {
+    // Check if record exists in database   
+    boolean exist = ...;
+    if (exist) {
+        // Insert record into database
+        m2.ok("Insert");
+    } else {
+        // Update record in database
+        m2.ctx("id", userEntity.getId());
+        ...
+        m2.ok("Update");
+    }
+} catch (OutOfQuotaException e) {
+    m2.reject(e);
+} catch (SQLException e) {
+    m2.fail(e);
+    throw new IllegalStateException(e);
+}
+```
+The **Meter** is a builder pattern. The Meter is created with a logger and operation name. Typically, one informs input data using the *ctx(...)* (context) methods. The operation is wrapped within a try...catch block, to distinguish success from failure. At any moment, more calls to *ctx(...)* methods are allowed to provide more information about the operation.
 
-Define your logger as public constants. 
-Create the hierarchy with `getLogger(Logger parent, String name)`.
-This protects your logging configuration against refactoring as the logger structure is preserved.
+Successful operations are signaled with the *ok()* method. There is a recommended optional parameter if the operation allows more that one valid execution flow. 
 
-For those who still prefer the traditional convention, the original `getLogger(...)` methods were preserved for compatibility.
-The `getLogger(Class<?> clazz, String name)` helps to fine tune loggers for specific operations or features of interest provided by your class. 
-For example, you could define loggers to separately track `open()` and `close()` methods.
+Unsuccessful conditions foreseen in your business logic are signaled with the *reject()* method. There is a recommended optional parameter to inform an identifier of the condition. 
 
-## Similar projects ##
-
- * [Perf4J](http://perf4j.codehaus.org/) Appearantly discotinued project.
- * [Spped4J](http://perf4j.codehaus.org/) A continuation and enhancement of Perf4J.
-
+Failures are reported with the *fail()* method.
