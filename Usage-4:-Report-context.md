@@ -74,7 +74,7 @@ After calling `ok()`, `reject()` or `fail()`, any further calls to `ctx()` are i
 
 ### Big example
 
-A usage pattern putting everything together.
+An usage pattern putting everything together.
 
 	final Meter m = MeterFactory.getMeter(logger, "operationName")
 		.ctx("input1", inputParameter1)
