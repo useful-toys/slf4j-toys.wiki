@@ -1,16 +1,16 @@
-### What is SLF4J-TOYS?
+## What is SLF4J-TOYS?
 
 SLF4J-TOYS is collection of useful practices that complement SLF4J.
 These practices are supported by some classes provided by this java library.
 
-### What is SLF4J-TOYS good for?
+## What is SLF4J-TOYS good for?
 
 By adopting SLF4J-TOYS and its practices, you get in return:
  * Ease monitoring and failure investigation with **clean and organized log files**.
  * Reduce coding effort with **conventions for consistent logging**. The **Meter** is a log message builder for this purpose.
  * Get detailed information about your host environment with **configuration and system reports**. The **Watcher** is in charge to report system resources and current configuration.
 
-### Typical example of SLF4J-TOYS
+## Typical example
 
 #### Log file
 
