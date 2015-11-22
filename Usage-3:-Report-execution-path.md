@@ -82,7 +82,7 @@ You may prefer declaring _PathIdentifier_ and _RejectionIdentifier_ as enums or 
 
 ### Big example
 
-Both examples could be combined:
+An usage pattern putting everything together.
 
 	final Meter m2 = MeterFactory.getMeter(logger, "operation").start();
 	try {
