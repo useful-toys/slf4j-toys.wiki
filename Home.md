@@ -10,7 +10,7 @@ By adopting SLF4J-TOYS and its practices, you get in return:
  * Reduce coding effort with **conventions for consistent logging**. The **Meter** is a log message builder for this purpose.
  * Get detailed information about your host environment with **configuration and system reports**. The **Watcher** is in charge to report system resources and current configuration.
 
-### Tell me more about SLF4J-TOYS
+### Typical example of SLF4J-TOYS
 
 #### Log file
 
