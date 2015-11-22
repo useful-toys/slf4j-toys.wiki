@@ -74,7 +74,13 @@ Log messages: (supposing the operation decided to reject)
 	[main] DEBUG example - Started: example/operation3; 28,0us; 1,6MB
 	[main] INFO example - REJECT [Unauthorized]: example/operation3; 13,1s; 1,6MB
 
-### Successful path, rejection and failure all together
+### Readability advices ###
+
+For readability, _PathIdentifier_ and _RejectionIdentifier_ should be short strings. Hifens are more readable that camel-case: prefer "over-quota" than "overQuota". 
+
+You may prefer declaring _PathIdentifier_ and _RejectionIdentifier_ as enums or strings constants instead of inline, hard-coded strings.
+
+### Big example
 
 Both examples could be combined:
 
