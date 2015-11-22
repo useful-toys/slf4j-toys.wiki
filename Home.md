@@ -8,7 +8,7 @@ These practices are supported by some classes provided by this java library.
 By adopting SLF4J-TOYS and its practices, you get in return:
  * Ease monitoring and failure investigation with **clean and organized log files**.
  * Reduce coding effort with **conventions for consistent logging**. The **Meter** is a log message builder for this purpose.
- * Get detailed information about your host environment with **configuration and system reports**. The **Watcher** is in charge to report system resources and current configuration.
+ * Get detailed information about your host environment with **configuration and system reports**. The **Watcher** is in charge of reporting system resources and current configuration.
 
 ## Typical example
 
