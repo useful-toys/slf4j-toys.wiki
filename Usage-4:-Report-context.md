@@ -28,7 +28,9 @@ The log messages will look like:
 
 ### Readability advices
 
-For readability, keys should be short, one-word string identifiers. Values should be short representations of the value or object. By default, the *ctx(...)* calls *toString()*. Most IDEs automatically generate reasonable toString() implementations like:
+For readability, keys should be short, one-word string identifiers. Values should be short representations of the value or object. By default, the *ctx(...)* method calls *toString()* to render the value representation.
+
+Most IDEs allow automatic generation of toString() implementations. Prefer reporting only one or tro
 
         @Override
         public String toString() {
