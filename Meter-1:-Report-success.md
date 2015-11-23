@@ -1,8 +1,8 @@
-This page suggests coding patterns to measure execution time of a piece of code.
+This page suggests Meter logging patterns to report success and execution time a piece of code. 
 
-### Meter surrounds operation
+### Usage pattern
 
-Create and start the Meter. Run operation. Confirm success with ok(). Recommended when no failure is expected or you do not care about.
+Create and start the Meter. Run operation. Confirm success with `ok()`. Recommended when no failure is expected or you do not care about failure.
 
 	final Meter m = MeterFactory.getMeter(logger, "example1").start();
 	// ...
