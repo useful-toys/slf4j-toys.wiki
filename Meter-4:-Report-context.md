@@ -8,8 +8,6 @@ The *context* is a set of key-value tuples or single keys. They may represent an
 
 Create the Meter. Before starting, report input parameters and initial state with `ctx()`. Start the Meter and run stuff. Report relevant outcomes and state changes with `ctx()`. A the end, report output parameters and final state with `ctx()`, too.
 
-### Code example
-
 Following example searches for the best dating partner:
 
 	final Meter m = MeterFactory.getMeter(logger, "findBestFit")
