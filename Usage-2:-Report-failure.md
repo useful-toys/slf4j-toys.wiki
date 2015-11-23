@@ -50,6 +50,6 @@ Create and start the Meter before a try statement. Run stuff within the try bloc
 
 If you know that the stacktrace for certain exception will not useful, prefer `fail(FailureIdentifier)` over `fail(exception)`. Unnecessary stacktraces reduce readability. For example, FileNotFoundException will be thrown always by the same line when opening a stream, the stacktrace has no relevant information.
 
-For readability, PathIdentifier and RejectionIdentifier should be short strings. Hifens are more readable that camel-case: prefer "over-quota" than "overQuota".
+For readability, FailureIdentifier should be short strings. Hifens are more readable that camel-case: prefer "file-not-found" than "FileNotFound".
 
-You may prefer declaring PathIdentifier and RejectionIdentifier as enums or strings constants instead of inline, hard-coded strings.
+You may prefer declaring FailureIdentifier as enums or strings constants instead of inline, hard-coded strings.
