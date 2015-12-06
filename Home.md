@@ -17,10 +17,10 @@ By adopting SLF4J-TOYS and its practices, you get in return:
 
 With SLF4J-TOYS, your log file will look like:
 ```
-[main] INFO dao - OK [Insert]: dao/saveUser; 0,1s; 1,5MB; login=alice; 
-[main] INFO dao - OK [Update]: dao/saveUser; 0,1s; 1,5MB; login=bob; 
-[main] INFO dao - REJECT [Concurrent]: dao/saveUser; 0,1s; 1,5MB; login=bob; 
-[main] INFO dao - FAIL [OutOfQuota]: dao/saveUser; 0,1s; 1,5MB
+[main] 25/11/2015 14:35:14 INFO dao - OK [Insert]: dao/saveUser; 0,1s; 1,5MB; login=alice; 
+[main] 25/11/2015 14:36:35 INFO dao - OK [Update]: dao/saveUser; 0,1s; 1,5MB; login=bob; 
+[main] 25/11/2015 14:37:27 INFO dao - REJECT [Concurrent]: dao/saveUser; 0,1s; 1,5MB; login=bob; 
+[main] 25/11/2015 14:38:52 INFO dao - FAIL [OutOfQuota]: dao/saveUser; 0,1s; 1,5MB
 ```
 Log messages are printed using SLF4J and will follow the message pattern from your logger framework. 
 
