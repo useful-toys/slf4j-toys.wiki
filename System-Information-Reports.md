@@ -27,6 +27,15 @@ The default report may be customized with system properties. The report is sent 
 
 ### Usage pattern: custom report
 
+Generating the System Information Report by yourself has some advantage: your may control which logger outputs the report, which reports are printed and generate them in background and in parallel threads, as some reports may require considerable amount of time.
+
+Create an executor of your choice and a logger, the call `Reporter.logReport(...)`.
+
+        Executor executor = Executors.newFixedThreadPool(3);
+        Reporter reporter = new Reporter(LoggerFactory.getLogger("customreport"));
+        reporter.logReport(executor);
+
+
 ### Example
 
 ```
