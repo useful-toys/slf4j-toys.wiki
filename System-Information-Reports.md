@@ -23,15 +23,4 @@ Call the `Session.runDefaultReport()` method.
 
 The method prints to logger named `report`. It runs on the current thread and generated one report after the other. Depending on the JVM, it may take some time to obtain some information and the method call may block for some seconds. The network interfaces are not reported by default, as the may require up to minutes to be read.
 
-The default report may be customized with following system properties. Set to `true` in order to include them to `Session.runDefaultReport()`, or unset them or set them to `false`.
-* `slf4jtoys.report.vm`
-* `slf4jtoys.report.fileSystem`
-* `slf4jtoys.report.memory`
-* `slf4jtoys.report.user`
-* `slf4jtoys.report.physicalSystem`
-* `slf4jtoys.report.operatingSystem`
-* `slf4jtoys.report.calendar`
-* `slf4jtoys.report.locale`
-* `slf4jtoys.report.charset`
-* `slf4jtoys.report.networkInterface`
-
+The default report may be customized with system properties. The report is sent to the logger given by the `slf4jtoys.report.name` system property. Set following properties to `true` in order to include the respective report to `Session.runDefaultReport()`, or unset them or set them to `false`: `slf4jtoys.report.vm`, `slf4jtoys.report.fileSystem`, `slf4jtoys.report.memory`, `slf4jtoys.report.user`, `slf4jtoys.report.physicalSystem`, `slf4jtoys.report.operatingSystem`, `slf4jtoys.report.calendar`, `slf4jtoys.report.locale`, `slf4jtoys.report.charset`, `slf4jtoys.report.networkInterface`
