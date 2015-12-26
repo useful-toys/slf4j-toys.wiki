@@ -1,29 +1,44 @@
-The **Watcher** periodically writes a log record about the most important system resources consumed by your application. Consider it as _a poor man's_ monitoring tool. Experts could configure Java Management Extensions (JMX) to provide system resource statistics. Or profile the application with JConsole, Yourkit or similar profissional tools. However, the Watcher's simplicity is also its strength.
+### Purpose
 
-Advantages are:
-* **Simplicity**. Elementary Java knowledge is enough. Spare yourself from learning complex architectural solutions like JMX or getting acquainted to profiling tools like JConsole or Yourkit.
-* **Out of the box**. The Watcher just works. The configuration of JMX requires considerable knowledge, effort and time. Profilers demand careful preparation of a debugging environment.* .
-* **Works everywhere**. 
-* **Minimal impact**. The Watcher merely logs pure . Meanwhile, profilers cause a lot of interference. They slow down the application and they alter the execution environment. 
+The **System Health Watcher** periodically writes a log record about memory and cpu consumed by your application. Consider it as _a poor man's_ monitoring tool.
 
-Not a solution critical enterprise application.
+It allows you to answer most fundamental questions:
+* Is the JVM running?
+* Does JVM have enough memory and cpu power?
+* When does the application require more memory ou cpu power?
+* When did the JVM run out of memory ou cpu power?
+Combined with our Meter, it will also answer: What was the application doing when it run out of memory ou cpu power?
 
-The Watcher was not designed 
+Our watcher is very elementary. It was not designed to supervise critical applications.
 
-## Examples:
+### Example:
 
-##Java SE application:
-The ProfilingSession provides methods to an easy default built-in Watcher, which is run by an Executor created by the ProfilingSession itself.
+The Watcher will produce short, readable INFO messages with memory and cpu load. And detailed TRACE message for automatic parsing.
 
-Starting the Watcher:
-ProfilingSession.startExecutor();
-ProfilingSession.startWatcher();
+```
+15/12/26 18:40 INFO watcher - Memory: 3,3MB 62,4MB 908,1MB; System load: 100
+15/12/26 18:40 TRACE watcher - W{s=...;c=watcher;#=1;t=32614223085474;m=3251616|62390272|908066816;sl=1.0}
+15/12/26 18:40 INFO watcher - Memory: 3,3MB 62,4MB 908,1MB; System load: 56
+15/12/26 18:40 TRACE watcher - W{s=...;c=watcher;#=2;t=32615222890857;m=3251616|62390272|908066816;sl=0.5648}
+```
 
-Stopping the Watcher:
-ProfilingSession.stopWatcher();
-ProfilingSession.stopExecutor();
+### How it is different from ...
+
+* **Java Management Extensions** (JMX) would be the ideal architectural solution for Java application monitoring. A proper setup requires requires considerable effort and knowledge. Our watcher just works out of the box on any JVM.
+
+* JConsole, Yourkit would be ideal tool when reproducing issues for further investigation. They are not suitable for continuous monitoring. Our watcher just works all time with imperceptible interference, you just need to parse the log file once trouble happens.
+
+### Usage pattern: elementary setup
+
+The default setup uses a single thread ExecutorService to run our watcher periodically. It works even on application servers, though not ideal.
+
+	// on application start
+	Session.startDefaultWatcher();
+	...
+	// on application end
+	Session.stopDefaultWatcher();
 
 Following properties affect the behavior of the default built-in watcher:
-* `watcher.name` Logger name where log records are written to. Default: 'watcher'
-* `watcher.initialDelay` Number of seconds to wait before first measurements. Default: 15.
-* `watcher.period` Number of seconds between two consecutive measurements. Default: 15.
+* `slf4jtoys.watcher.name` Logger name where log records are written to. Default: 'watcher'
+* `slf4jtoys.watcher.delay` Time to wait before first measurement. Value in milliseconds, unless followed by time unit (s for seconds, m for minutes and h for hours). Examples: 500ms, 10s, 2m, 1h. Default: 1m.
+* `slf4jtoys.watcher.period` Time between two consecutive measurements. Value in milliseconds, unless followed by time unit. Default: 10m.
