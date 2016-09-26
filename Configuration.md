@@ -28,3 +28,17 @@ The number represents a long integer that represents milliseconds. The system pr
  * **Default value:** 1 minute.
 
 The number represents a long integer that represents milliseconds. The system property allows the number suffixed with 'ms', 's', 'm' and 'h' to represent milliseconds, seconds, minutes and hours.
+
+### Examples ###
+
+**Java code:**
+    public static void main(final String argv[]) {
+       /* Log messages every 30 seconds. */
+       WatcherConfig.delayMilliseconds = 30 * 1000;
+       WatcherConfig.periodMilliseconds = 30 * 1000;
+       ...
+    }
+
+**System properties:**
+    slf4jtoys.watcher.delay=30s
+    slf4jtoys.watcher.period=30s
