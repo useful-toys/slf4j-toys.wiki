@@ -46,7 +46,7 @@ The number represents a long integer that represents milliseconds. The system pr
 
 Some execution environments may result in inconvenient log message patterns depending on the underlying logger framework. For example, instead of logger name, Google App Engine prints class and method name from where the logging message was produced. On such situations, following attributes may help.
 
-** Use JUL instead of SLF4J **
+### Use JUL instead of SLF4J **
 
 Uses JUL instead of SLF4J for `start`, `progress`, `ok`, `reject` and `fail` messages. 
 This hack might be reasonable when the SLF4J integration does not work well over the underlying logger framework.
@@ -55,7 +55,7 @@ This hack might be reasonable when the SLF4J integration does not work well over
  * **Static attribute:** `LoggerConfig.hackJulEnable`
  * **Default value:** false.
 
-** Replace class and method name with logger name **
+### Replace class and method name with logger name
 
 Replaces source class name and source method name of the JUL LogRecord with logger name. 
 This hack might be reasonable when the underlying logger framework does not support logger name or if it forces printing messages with class and method name. (Example: Google App Engine).
