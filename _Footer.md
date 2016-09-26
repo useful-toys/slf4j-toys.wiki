@@ -1,0 +1,1 @@
+[slf4j-toys](useful-toys.github.io/slf4j-toys)
