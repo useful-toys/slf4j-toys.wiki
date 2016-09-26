@@ -5,7 +5,26 @@ Or you may set these attributes programmatically.
 
 ## Meter
 
+### Time to wait before reporting next progress status
 
+Meter allows reporting progress status of incremental operations by calling the `inc`, `incBy` and `incTo` methods on each step. To prevent crowding the log file and to prevent performance degradation, Meter waits a minimal amount of time before printing the next status message.
+
+ * **System property:** `slf4jtoys.watcher.delay`
+ * **Static attribute:** `MeterConfig.progressPeriodMilliseconds`
+ * **Default value:** 1 minute.
+
+The number represents a long integer that represents milliseconds. The system property allows the number suffixed with 'ms', 's', 'm' and 'h' to represent milliseconds, seconds, minutes and hours.
+
+### If `Meter` prints the category on the 1-line summary message.
+
+The category groups operations that are closely related.
+Usually, the category is the same as logger name declared within the class that creates the `Meter`.
+The usual logger configuration already includes the logger name.
+But if your logger configuration omits the logger name, then you may set this property to true.
+
+ * **System property:** `slf4jtoys.meter.print.category`
+ * **Static attribute:** `MeterConfig.printCategory`
+ * **Default value:** false.
 
 ## Watcher
 
