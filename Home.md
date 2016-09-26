@@ -21,7 +21,7 @@ With SLF4J-TOYS, your log file will look like:
 [main] 25/11/2015 14:37:27 INFO dao.saveUser - REJECT [Concurrent]: 0,1s; 1,5MB; login=bob; 
 [main] 25/11/2015 14:38:52 ERROR dao.saveUser - FAIL [OutOfQuota]: 0,1s; 1,5MB
 ```
-Log messages are printed using SLF4J and will follow the message formatting from your logger framework.
+Log messages are printed using SLF4J and will follow the message formatting pattern from your logger framework.
 
 A typical SLF4J-TOYS log message contains the logger name which reveals the class and operation (eg **dao.saveUser**).
 
