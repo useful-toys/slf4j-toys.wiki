@@ -61,6 +61,41 @@ The number represents a long integer that represents milliseconds. The system pr
     slf4jtoys.watcher.delay=30s
     slf4jtoys.watcher.period=30s
 
+## System status
+
+Following properties control which system status data will be collected. 
+Each enviroment may or may not support/allow each of these aproaches.
+
+### If memory usage status is retrieved from MemoryMXBean.
+
+ * **System property:** `slf4jtoys.useMemoryManagedBean`
+ * **Static attribute:** `SystemConfig.useMemoryManagedBean`
+ * **Default value:** false.
+
+### If class loading status is retrieved from ClassLoadingMXBean.
+
+ * **System property:** `slf4jtoys.useClassLoadingManagedBean`
+ * **Static attribute:** `SystemConfig.useClassLoadingManagedBean`
+ * **Default value:** false.
+
+### If JIT compiler status is retrieved from CompilationMXBean.
+
+ * **System property:** `slf4jtoys.useCompilationManagedBean`
+ * **Static attribute:** `SystemConfig.useCompilationManagedBean`
+ * **Default value:** false.
+
+### If garbage collector status is retrieved from GarbageCollectorMXBean.
+
+ * **System property:** `slf4jtoys.useGarbageCollectionManagedBean`
+ * **Static attribute:** `SystemConfig.useGarbageCollectionManagedBean`
+ * **Default value:** false.
+
+### If operating system status is retrieved from OperatingSystemMXBean.
+
+ * **System property:** `slf4jtoys.usePlatformManagedBean`
+ * **Static attribute:** `SystemConfig.usePlatformManagedBean`
+ * **Default value:** false.
+
 ## Logger Framework Hacks
 
 Some execution environments may result in inconvenient log message patterns depending on the underlying logger framework. For example, instead of logger name, Google App Engine prints class and method name from where the logging message was produced. On such situations, following attributes may help.
