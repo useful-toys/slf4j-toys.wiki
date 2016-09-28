@@ -1,16 +1,19 @@
 ## Purpose
 
-The Meter and Watcher produce short, readable messages  and optionally produces detailed TRACE message for automatic parsing by another diagnoses or supervision tool.
+The `Meter` and `Watcher` produce short and readable messages and optionally produce detailed TRACE message for 
+automatic parsing by another diagnoses or supervision tool.
 This page explains how to parse details out from the TRACE message.
 
-Example from Watcher TRACE message: '''(may vary according to your logger message pattern)'''
+Example from `Watcher` TRACE message: *(may vary according to your logger message pattern)*
 
 ```
-TRACE watcher - W{s=...;c=watcher;#=1;t=32614223085474;m=3251616|62390272|908066816;sl=1.0}
-TRACE watcher - W{s=...;c=watcher;#=2;t=32615222890857;m=3251616|62390272|908066816;sl=0.5648}
+INFO watcher - Memory: 8,1MB 514,9MB 7,6GB
+TRACE watcher - W{s=2e4993007395483da599180e92fce457;c=watcher;#=1;t=176502323629390;m=8084584|514850816|7624720384}
+INFO watcher - Memory: 8,1MB 514,9MB 7,6GB
+TRACE watcher - W{s=2e4993007395483da599180e92fce457;c=watcher;#=2;t=176503337582607;m=8084584|514850816|7624720384}48}
 ```
 
-Example from Meter TRACE message:
+Example from `Meter` TRACE message: *(may vary according to your logger message pattern)*
 ```
 DEBUG dao - Started: saveUser; 5,4ms; 5,4MB
 TRACE dao - M{s=0384d520796d481db54515ca463375a9;c=dao;n=saveUser;#=1;t0=176148279447222;t1=176148279515994;m=5389720|514850816|7624720384}
@@ -18,16 +21,51 @@ INFO dao - OK: saveUser; 1030,9ms; 5,4MB; login=alice; role=admin
 TRACE dao - M{s=0384d520796d481db54515ca463375a9;c=dao;n=saveUser;#=1;t0=176148279447222;t1=176148279515994;t2=176149310461406;ctx=[login:alice,role:admin];m=5389720|514850816|7624720384}
 ```
 
+## Message pattern
+
 A message from Watcher starts with `W{` and ends with `}`.
 A message from Meter starts with `M{` and ends with `}`.
+For example, you may use a regular expression to find all `W{...}` and `M{...}` structures within your log file.
+The java regular expression for this purpose is: `(.)\{([^\}\\]*(?:\\.[^"\\]*)*)\}`
 
 Each message contains a collection of `key=value` attributes, separated with semicolons `;`.
-The value may be a string, a number, a tuple of numbers or a map.
+The value may be a string, a number, a tuple of numbers or a map. A map is enclosed within braces `[...}` and contains `key:value` entries separated by comma `,`.
 
 Examples:
  * A string attribute: `W{...;s=e3d707c896404f9ebb89f47d9028f368;...}`
  * A number attribute: `W{...;t=175624948281295;...}` 
  * A tuple of numbers attribute: `W{...;m=13474664|514850816|7624720384;...}`
- * A map attribute: `M{...;ctx=[login:alice,role:admin];...} 
+ * A map attribute: `M{...;ctx=[login:alice,role:admin];...} `
 
-### 
+## Parsing utilities
+
+In order to ease your parsing implementation, SLF4J-TOS provides methods that recognize and parse a log `Meter` or `Watcher` line to a value object.
+
+`MeterData` is the value object for TRACE messages produces by `Meter`. 
+`WatcherData` is the value object for TRACE messages produces by `Watcher`. 
+Both contain a `read(String logMessage)` method that recognizes a log message.
+If the logMessage contains a valid `W{...}` or `M{...}` structure, it copies all attributes into the object properties and returns `true`. Otherwise, it keep the object unmodified and returns false.
+
+Following example parses a log file and extracts Meter and Watcher TRACE messages.
+
+    /* Value objects that temporarily keep parsed attributes. */
+    final MeterData meterData = new MeterData();
+    final WatcherData watcherData = new WatcherData();
+    String line;
+    try (BufferedReader reader = new BufferedReader(new FileReader(logFileName))) {
+        while ((line = reader.readLine()) != null) {
+            if (meterData.read(line)) {
+                /* line contains a valid M{...} structure. Values were copied into metarData.
+                   Do something with meterData. */
+            } else if (meterData.read(line)) {
+                /* line contains a valid M{...} structure. Values were copied into metarData.
+                   Do something with meterData. */
+            }
+        }
+    } catch (IOException ex) {
+        Logger.getLogger(Parser.class.getName()).log(Level.SEVERE, null, ex);
+    }
+
+
+
+
