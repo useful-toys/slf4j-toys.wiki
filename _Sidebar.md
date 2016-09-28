@@ -1,7 +1,7 @@
 **Learning SLF4J-TOYS**
 
 * [[Configuration]]
-* Understanding the log messages
+* Log messages
   * [[Detailed message|Message-details]]
   * [[Automatic parsing|Message-parsing]]
 * [[Utilities]]
