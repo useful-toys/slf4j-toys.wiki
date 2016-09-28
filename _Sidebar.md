@@ -1,5 +1,10 @@
 **Learning SLF4J-TOYS**
-* [[System-resource-Watcher]]
+* Reporting Operations with Meter
+  * [[Reporting success|Meter-reporting-success]]
+  * [[Reporting failure]|Meter-reporting-failure]]
+  * [[Reporting alternative paths|Meter-reporting-alternative-paths]]
+  * [[Reporting context|Meter-reporting-context]]
+* [[Reporting resource usage with Watcher|Watcher-report-resource-usage]]
 * [[Configuration]]
 * Log messages
   * [[Detailed message|Message-details]]
