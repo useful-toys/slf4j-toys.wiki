@@ -37,7 +37,7 @@ Examples:
  * A tuple of numbers attribute: `W{...;m=13474664|514850816|7624720384;...}`
  * A map attribute: `M{...;ctx=[login:alice,role:admin];...} `
 
-## Parsing utilities
+## Parsing how-to
 
 In order to ease your parsing implementation, SLF4J-TOS provides methods that recognize and parse a log `Meter` or `Watcher` line to a value object.
 
@@ -46,7 +46,7 @@ In order to ease your parsing implementation, SLF4J-TOS provides methods that re
 Both contain a `read(String logMessage)` method that recognizes a log message.
 If the logMessage contains a valid `W{...}` or `M{...}` structure, it copies all attributes into the object properties and returns `true`. Otherwise, it keep the object unmodified and returns false.
 
-Following example parses a log file and extracts Meter and Watcher TRACE messages.
+Following example parses a log file and extracts `Meter` and `Watcher` TRACE messages.
 
     /* Value objects that temporarily keep parsed attributes. */
     final MeterData meterData = new MeterData();
@@ -66,6 +66,23 @@ Following example parses a log file and extracts Meter and Watcher TRACE message
         Logger.getLogger(Parser.class.getName()).log(Level.SEVERE, null, ex);
     }
 
+## Message attributes
 
+A `Meter` or `Watcher` TRACE message may contain following attributes. Some attributes are optional and are assigned only if enabled by `SystemConfig` or `Meterconfig` properties.
+
+### Meter attributes
+* `d` - Description.
+* `p` - Successful execution path, as informed to Meters `path(String)` or `ok(String)` method.
+* `r` - Rejection cause, as informed to Meters `reject(...)` methods.
+* `f` - Failure cause, as informed to Meters `fail(...)` methods.
+* `t0` - Timestamp when Meter instance was created. *It is the timestamp was scheduled or prepared for execution.*
+* `t1` - Timestamp when Meter `start()` method was called. *It is the timestamp when the operation started.*
+* `t2` - Timestamp when Meter `ok(...)`, `reject(...)` or `fail(...)` method was called. *It is the timestamp when the operation finished (successfully, by rejection or by failure).*
+* `i` - Current iteration count.
+* `ei` - Expected number of iterations.
+* `tl` - Acceptable time limit for the operation. *The operation is considered 'slow' if it's execution time is greater than this value.*
+* `th` - Thread identification.
+* `ctx` - Execution context. *A map of entries with relevant information consumed or produced by the operation. Typically, this map contains input parameters and return value, and other relevant intermediary data.*
+Attributes `p`, `r` and `f` are mutually exclusive.
 
 
