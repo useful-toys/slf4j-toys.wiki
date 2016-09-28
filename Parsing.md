@@ -72,7 +72,11 @@ A `Meter` or `Watcher` TRACE message may contain following attributes. Some attr
 
 ### Meter exclusive attributes
 
-* `d` - Operation description or title. *Informed to Meters `m(...)` methods.*
+* `s` - Session ID. *Each JVM instance is assigned a UUID, called session ID. This attribute allows to separate Meter messages produced by different instances or executions of the application.*-
+* `c` - Operation classifier. *Groups related operations. It is usually the name of class that contains the operation. This attribute is typically omitted as the logger name is already the class name.*
+* `n` - Operation name or identifier. The operation name may be hierarchical when on operation creates sub-operations.
+* `#` - Operation counter. *Counts how many time the operation was executed within the SLF4J-TOYS session.*
+* `d` - Operation readable description or title. *Informed to Meters `m(...)` methods.*
 * `p` - Successful execution path. *Informed to Meters `path(String)` or `ok(String)` method.*
 * `r` - Rejection cause. *Informed to Meters `reject(...)` methods.*
 * `f` - Failure cause. *Informed to Meters `fail(...)` methods.*
