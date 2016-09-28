@@ -70,19 +70,22 @@ Following example parses a log file and extracts `Meter` and `Watcher` TRACE mes
 
 A `Meter` or `Watcher` TRACE message may contain following attributes. Some attributes are optional and are assigned only if enabled by `SystemConfig` or `Meterconfig` properties.
 
-### Meter attributes
+### Meter exclusive attributes
 * `d` - Description.
-* `p` - Successful execution path, as informed to Meters `path(String)` or `ok(String)` method.
-* `r` - Rejection cause, as informed to Meters `reject(...)` methods.
-* `f` - Failure cause, as informed to Meters `fail(...)` methods.
+* `p` - Successful execution path. *Informed to Meters `path(String)` or `ok(String)` method.*
+* `r` - Rejection cause. *Informed to Meters `reject(...)` methods.*
+* `f` - Failure cause. *Informed to Meters `fail(...)` methods.*
 * `t0` - Timestamp when Meter instance was created. *It is the timestamp was scheduled or prepared for execution.*
 * `t1` - Timestamp when Meter `start()` method was called. *It is the timestamp when the operation started.*
 * `t2` - Timestamp when Meter `ok(...)`, `reject(...)` or `fail(...)` method was called. *It is the timestamp when the operation finished (successfully, by rejection or by failure).*
-* `i` - Current iteration count.
-* `ei` - Expected number of iterations.
+* `i` - Current iteration count. *Informed to Meters `fail(...)` methods.*
+* `ei` - Expected number of iterations. *According to calles of Meters `inc()`, `incBy(long)` and `incTo(long)` methods.*
 * `tl` - Acceptable time limit for the operation. *The operation is considered 'slow' if it's execution time is greater than this value.*
 * `th` - Thread identification.
-* `ctx` - Execution context. *A map of entries with relevant information consumed or produced by the operation. Typically, this map contains input parameters and return value, and other relevant intermediary data.*
+* `ctx` - Execution context. *A map of entries with relevant information consumed or produced by the operation. 
+Typically, this map contains input parameters and return value, and other relevant intermediary data.*
+
 Attributes `p`, `r` and `f` are mutually exclusive.
+Attributes `i` and `ei` are available only on meter instances on operations that count iterations.
 
 
