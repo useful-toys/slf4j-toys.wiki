@@ -71,7 +71,8 @@ Following example parses a log file and extracts `Meter` and `Watcher` TRACE mes
 A `Meter` or `Watcher` TRACE message may contain following attributes. Some attributes are optional and are assigned only if enabled by `SystemConfig` or `Meterconfig` properties.
 
 ### Meter exclusive attributes
-* `d` - Description.
+
+* `d` - Operation description or title. *Informed to Meters `m(...)` methods.*
 * `p` - Successful execution path. *Informed to Meters `path(String)` or `ok(String)` method.*
 * `r` - Rejection cause. *Informed to Meters `reject(...)` methods.*
 * `f` - Failure cause. *Informed to Meters `fail(...)` methods.*
@@ -88,4 +89,16 @@ Typically, this map contains input parameters and return value, and other releva
 Attributes `p`, `r` and `f` are mutually exclusive.
 Attributes `i` and `ei` are available only on meter instances on operations that count iterations.
 
+### Common attributes
+
+* `m` - Memory status. *A tuple of used memory, total memory and runtime memory.*
+* `h` - Heap status. *A tuple of used heap, commited heap and maximal heap.*
+* `nh` - Non-heap status. *A tuple of used non-heap, commited non-heap and maximal non-heap.*
+* `fc` - Pending object finalization count.
+* `cl` - Class loader status. *A tuple of total classes, loaded classes and unloaded classes.*
+* `ct` - Accumulated compilation time.
+* `gc` - Garbage collector status. *A tuple of number of collected objects and total GC execution time.*
+* `sl` - System load. *A value from 0.0 (0%) to 1.0 (100%) of total available CPU.* 
+
+These attributes are optional and assigned only if enabled by `SystemConfig` properties.
 
