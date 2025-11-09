@@ -73,18 +73,15 @@ public class EventProcessor {
         try (PrintStream infoStream = LoggerFactory.getInfoPrintStream(logger)) {
             infoStream.println("Observed System Event:");
             infoStream.printf("  %-12s: %s%n", "UUID", event.uuid());
-            infoStream.println();
             infoStream.println("  Origin:");
             infoStream.printf("    %-12s: %s%n", "IP Address", event.origin().ip());
             infoStream.printf("    %-12s: %s%n", "Country", event.origin().country());
             infoStream.printf("    %-12s: %s%n", "Region", event.origin().region());
             infoStream.printf("    %-12s: %s%n", "Client ID", event.origin().clientId());
-            infoStream.println();
             infoStream.println("  Event:");
             infoStream.printf("    %-12s: %s%n", "Type", event.details().type());
             infoStream.printf("    %-12s: %s%n", "Code", event.details().code());
             infoStream.printf("    %-12s: %s%n", "Description", event.details().description());
-            infoStream.println();
         }
         // The entire multi-line block is logged as a single, cohesive INFO message.
     }
@@ -182,3 +179,9 @@ public class QrCodeService {
 ```
 
 With the correct appender configuration, this code would result in a valid image file being created by the logging framework. This powerful feature allows for advanced auditing and debugging scenarios, but it requires careful setup.
+
+## Conclusion
+
+Logging as a stream transforms your logging framework from a simple text-output mechanism into a versatile and powerful tool. As demonstrated, this approach gracefully handles a wide variety of use cases, from simple multi-line messages and structured tabular data to complex hierarchical objects and even raw binary content.
+
+By leveraging the familiar `PrintStream` and `OutputStream` APIs, you can create rich, readable, and contextually complete log entries, all while reusing the robust and configurable infrastructure of your existing logging system. This makes it an invaluable technique for advanced diagnostics, debugging, and data archival.

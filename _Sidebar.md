@@ -6,6 +6,7 @@
   * [[Reporting context|Meter-reporting-context]]
 * [[Reporting resource usage with Watcher|Watcher-report-resource-usage]]
 * [[Logging as Stream|Logging-as-stream]]
+* [[An Alternative Convention for Logger Naming|Alternative-Logger-Hierarchy-Convention]]
 * [[Configuration]]
 * Log messages
   * [[Detailed message|Message-details]]
