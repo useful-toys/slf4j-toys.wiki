@@ -1,1 +1,1 @@
-[slf4j-toys](useful-toys.github.io/slf4j-toys)
+*Copyright © 2025 [Daniel Felix Ferber]* [Github Repository](https://github.com/useful-toys/slf4j-toys)
