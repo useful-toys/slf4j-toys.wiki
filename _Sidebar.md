@@ -5,6 +5,7 @@
   * [[Reporting alternative paths|Meter-reporting-alternative-paths]]
   * [[Reporting context|Meter-reporting-context]]
 * [[Reporting resource usage with Watcher|Watcher-report-resource-usage]]
+* [[Logging as Stream|Logging-as-stream]]
 * [[Configuration]]
 * Log messages
   * [[Detailed message|Message-details]]
