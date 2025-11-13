@@ -1,4 +1,4 @@
-# Watcher use case 2: Spring Boot
+# Use Case: Integration with Spring Boot
 
 In a Spring Boot application, the recommended approach is to use the built-in scheduling capabilities. Define a
 `@Component` and use the `@Scheduled` annotation on a method that runs the `Watcher`.

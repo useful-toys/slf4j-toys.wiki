@@ -1,48 +1,39 @@
 # Watcher Configuration
 
-The `Watcher`'s behavior is highly configurable via Java System Properties. These should be set at application startup (
-e.g., using the `-D` flag).
-Alternatively, you can use global (statick) attributes in the `WatcherConfig` and `SystemConfig`
-classes to configure the `Watcher` programmatically as soon as your application starts.
+The `Watcher`'s behavior is highly configurable via Java System Properties. These should be set at application startup (e.g., using the `-D` flag). Alternatively, you can configure the `Watcher` programmatically by setting attributes in the `WatcherConfig` and `SystemConfig` classes when your application starts.
 
 ## `WatcherConfig` Properties
 
-The `WatcherConfig` class is a static singleton with attributes that control the `WatcherSingleton` and logger naming and timer.
-These attributes are set via Java System Properties and may be overridden programmatically.
+These properties control the behavior of the `WatcherSingleton`, including its schedule and logger naming. They are configured through Java System Properties but can be overridden programmatically.
 
-| Property                           | Default Value     | Description                                                                                 |
-|:-----------------------------------|:------------------|:--------------------------------------------------------------------------------------------|
-| `slf4jtoys.watcher.name`           | `watcher`         | The base logger name for the default watcher used by `WatcherSingleton`                     |
-| `slf4jtoys.watcher.delay`          | `60000` (1 min)   | Initial delay before the `WatcherSingleton` first run. Supports units: `ms`, `s`, `m`, `h`. |
-| `slf4jtoys.watcher.period`         | `600000` (10 min) | Interval between `WatcherSingleton` subsequent runs. Supports units.                        |
-| `slf4jtoys.watcher.data.enabled`   | `false`           | Set to `true` to enable the `TRACE` level data logs with machine-parseable data.            |
-| `slf4jtoys.watcher.message.prefix` | `""` (empty)      | A prefix added to the logger name for `INFO` messages human-readable summary.               |
-| `slf4jtoys.watcher.message.suffix` | `""` (empty)      | A suffix added to the logger name for `INFO` messages human-readable summary.               
-| `slf4jtoys.watcher.data.prefix`    | `""` (empty)      | A prefix added to the logger name for `TRACE` messages with machine-parseable data.         |
-| `slf4jtoys.watcher.data.suffix`    | `""` (empty)      | A suffix added to the logger name for `TRACE` messages with machine-parseable data.         |
+| Property                           | Default Value     | Description                                                                                             |
+|:-----------------------------------|:------------------|:--------------------------------------------------------------------------------------------------------|
+| `slf4jtoys.watcher.name`           | `watcher`         | The base name for the logger used by `WatcherSingleton`.                                                |
+| `slf4jtoys.watcher.delay`          | `60000` (1 min)   | The initial delay before the `WatcherSingleton` runs for the first time. Supports units: `ms`, `s`, `m`, `h`. |
+| `slf4jtoys.watcher.period`         | `600000` (10 min) | The interval between subsequent runs of the `WatcherSingleton`. Supports units.                           |
+| `slf4jtoys.watcher.data.enabled`   | `false`           | Set to `true` to enable `TRACE` level logs containing machine-parseable data.                           |
+| `slf4jtoys.watcher.message.prefix` | `""` (empty)      | A prefix added to the logger name for human-readable `INFO` messages.                                   |
+| `slf4jtoys.watcher.message.suffix` | `""` (empty)      | A suffix added to the logger name for human-readable `INFO` messages.                                   |
+| `slf4jtoys.watcher.data.prefix`    | `""` (empty)      | A prefix added to the logger name for machine-parseable `TRACE` messages.                               |
+| `slf4jtoys.watcher.data.suffix`    | `""` (empty)      | A suffix added to the logger name for machine-parseable `TRACE` messages.                               |
 
-You may set message or data prefix and suffix to apply specific logger configution to the human-readable
-summary and machine-parseable data logs, handling the case where you want to send them to different loggers.
+You can use prefixes and suffixes to route human-readable summaries and machine-parseable data to different loggers, allowing separate handling in your logging configuration.
 
 ## `SystemConfig` Properties
 
-The `SystemConfig` class is a static singleton with boolean attributes that control which metrics are collected from the JVM's `MXBean`s.
-They are `false` by default to minimize overhead. Set them to `true` to enable collection. Not all metrics are available on all platforms.
-These attributes are set via Java System Properties and may be overridden programmatically.
+These properties control which metrics are collected from the JVM's `MXBean`s. They are `false` by default to minimize overhead. To enable a metric, set the corresponding property to `true`. Note that not all metrics are available on all platforms. They are configured through Java System Properties but can be overridden programmatically.
 
-| Property                                    | Default | Description                                                         |
-|:--------------------------------------------|:--------|:--------------------------------------------------------------------|
-| `slf4jtoys.usePlatformManagedBean`          | `false` | Enables collection of system CPU load from `OperatingSystemMXBean`. |
-| `slf4jtoys.useMemoryManagedBean`            | `false` | Enables detailed Heap/Non-Heap memory metrics from `MemoryMXBean`.  |
-| `slf4jtoys.useClassLoadingManagedBean`      | `false` | Enables class loading metrics from `ClassLoadingMXBean`.            |
-| `slf4jtoys.useCompilationManagedBean`       | `false` | Enables JIT compilation time metrics from `CompilationMXBean`.      |
-| `slf4jtoys.useGarbageCollectionManagedBean` | `false` | Enables garbage collection metrics from `GarbageCollectorMXBean`.   |
+| Property                                    | Default Value | Description                                                         |
+|:--------------------------------------------|:------------|:--------------------------------------------------------------------|
+| `slf4jtoys.usePlatformManagedBean`          | `false`     | Enables collection of system CPU load from `OperatingSystemMXBean`. |
+| `slf4jtoys.useMemoryManagedBean`            | `false`     | Enables detailed Heap/Non-Heap memory metrics from `MemoryMXBean`.  |
+| `slf4jtoys.useClassLoadingManagedBean`      | `false`     | Enables class loading metrics from `ClassLoadingMXBean`.            |
+| `slf4jtoys.useCompilationManagedBean`       | `false`     | Enables JIT compilation time metrics from `CompilationMXBean`.      |
+| `slf4jtoys.useGarbageCollectionManagedBean` | `false`     | Enables garbage collection metrics from `GarbageCollectorMXBean`.   |
 
 ## Example Configuration
 
-To run the default watcher every 5 minutes, collecting CPU and detailed memory metrics, and sending machine-parseable
-data logs to a
-separate logger, you would start your application with these flags:
+To run the default watcher every 5 minutes, collect CPU and detailed memory metrics, and send machine-parseable data logs to a separate logger, start your application with these flags:
 
 ```bash
 java -Dslf4jtoys.watcher.period=5m \
@@ -55,5 +46,5 @@ java -Dslf4jtoys.watcher.period=5m \
 
 This configuration would result in:
 
-* **INFO logs** going to `watcher`.
-* **TRACE logs** going to `data.watcher` (to be handled by a dedicated logback appender writing to a specific file).
+* **INFO logs** being sent to the `watcher` logger.
+* **TRACE logs** being sent to the `data.watcher` logger, which can be handled by a dedicated appender in your logging framework.

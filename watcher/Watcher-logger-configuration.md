@@ -1,57 +1,46 @@
-# Watcher Logging Behavior
+# dvanced Logger Configuration
 
-The `Watcher` uses slf4j logging standards to provide strong control over how and where its logs are written.
-Human-readable (`INFO`) and machine-parseable (`TRACE`) logs are produced by the `Watcher` and sent to a configured
-logger. Additionally, human-readable logs are marked with a special `slf4j` marker (`MSG_WATCHER`) and machine-parseable
-logs are marked with another special `slf4j` marker (`MSG_WATCHER_DATA`). This allows you to use SLF4J markers
-to allow advanced filtering in logging frameworks like Logback.
+The `Watcher` uses standard SLF4J logging, which gives you strong control over how and where its logs are written. This document provides examples of advanced logging configurations using Logback.
+
+## Differentiating Log Types
+
+The `Watcher` generates two types of log messages, which can be filtered and routed independently:
+
+1.  **Human-Readable Summaries**: Logged at `INFO` level with the `MSG_WATCHER` SLF4J marker.
+2.  **Machine-Parseable Data**: Logged at `TRACE` level with the `DATA_WATCHER` SLF4J marker.
+
+This allows you to, for example, send human-readable logs to the console while routing machine-parseable data to a separate file for automated analysis.
 
 ## Logger Naming
 
-When you create a `Watcher`, you provide a base name for its logger (e.g., `"app-health"`).
+When you create a `Watcher`, you provide a base name for its logger (e.g., `"app-health"`). The `WatcherSingleton` uses a default name of `"watcher"`, which can be overridden by the `slf4jtoys.watcher.name` system property.
 
-* The `WatcherSingleton` uses a default name of `"watcher"`, which can be overridden by the `slf4jtoys.watcher.name`
-  system property.
-
-You can further customize this by adding prefixes and suffixes, allowing you to direct human-readable (`INFO`) and
-data (`TRACE`) messages to different loggers. This is configured via system properties like
-`slf4jtoys.watcher.message.prefix` and `slf4jtoys.watcher.data.prefix`.
-
-## SLF4J Markers for Filtering
-
-Every log message produced by the `Watcher` includes an SLF4J `Marker`. This enables advanced filtering in logging
-frameworks like Logback.
-
-* **`MSG_WATCHER`**: This marker is attached to the human-readable `INFO` messages.
-* **`DATA_WATCHER`**: This marker is attached to the machine-parseable `TRACE` messages.
+You can further customize this by adding prefixes and suffixes to the logger names for `INFO` and `TRACE` messages separately. This is configured via system properties like `slf4jtoys.watcher.message.prefix` and `slf4jtoys.watcher.data.prefix`.
 
 ## Advanced Logback Configuration Examples
 
-Here are two methods to separate the machine-parseable data logs (`TRACE` level) into a dedicated file, which is useful
-for automated processing.
+Here are two methods to separate the machine-parseable data logs (`TRACE` level) into a dedicated file.
 
 ### Method 1: Filtering by Marker
 
-This approach uses Logback's `MarkerFilter` to identify data logs. It works regardless of the logger's name and is very
-precise.
+This approach uses Logback's `MarkerFilter` to precisely identify data logs, regardless of the logger's name.
 
-First, ensure data logging is enabled via system property:
+First, ensure data logging is enabled via a system property:
 `-Dslf4jtoys.watcher.data.enabled=true`
 
 Then, configure your `logback.xml`:
 
 ```xml
-
 <configuration>
-    <!-- Appender for WATCHER_DATA logs -->
+    <!-- Appender for DATA_WATCHER logs -->
     <appender name="WATCHER_DATA_FILE" class="ch.qos.logback.core.FileAppender">
         <file>watcher-data.log</file>
         <encoder>
             <pattern>%d{HH:mm:ss.SSS} %msg%n</pattern>
         </encoder>
-        <!-- Filter to accept only logs with the WATCHER_DATA marker -->
+        <!-- Filter to accept only logs with the DATA_WATCHER marker -->
         <filter class="ch.qos.logback.classic.filter.MarkerFilter">
-            <marker>WATCHER_DATA</marker>
+            <marker>DATA_WATCHER</marker>
             <onMatch>ACCEPT</onMatch>
             <onMismatch>DENY</onMismatch>
         </filter>
@@ -73,8 +62,7 @@ Then, configure your `logback.xml`:
 
 ### Method 2: Filtering by Logger Name Prefix
 
-This approach uses the `WatcherConfig` properties to add a specific prefix to the data logger's name. You then configure
-Logback to capture all logs under that name.
+This approach uses a configuration property to add a specific prefix to the data logger's name. You then configure Logback to capture all logs under that name.
 
 First, configure the prefix and enable data logging via system properties:
 `-Dslf4jtoys.watcher.data.enabled=true`
@@ -85,7 +73,6 @@ This will cause data logs from a watcher named `my-app` to be sent to a logger n
 Then, configure your `logback.xml` to redirect logs from any logger starting with `data.` to a specific file.
 
 ```xml
-
 <configuration>
     <!-- Appender for data logs -->
     <appender name="DATA_FILE" class="ch.qos.logback.core.FileAppender">

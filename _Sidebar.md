@@ -4,6 +4,7 @@
   * [[Reporting failure]|Meter-reporting-failure]]
   * [[Reporting alternative paths|Meter-reporting-alternative-paths]]
   * [[Reporting context|Meter-reporting-context]]
+* [[Watcher - ]]
 * [[Reporting resource usage with Watcher|Watcher-report-resource-usage]]
 * [[Logging as Stream|Logging-as-stream]]
 * [[An Alternative Convention for Logger Naming|Alternative-Logger-Hierarchy-Convention]]

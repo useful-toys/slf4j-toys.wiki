@@ -1,4 +1,4 @@
-# Watcher use case 4: On-Demand Monitoring with `WatcherServlet`
+# Use Case: On-Demand Monitoring with `WatcherServlet`
 
 For web applications, `slf4j-toys` provides the `WatcherServlet`, a simple way to trigger a health check on-demand via
 an HTTP GET request. This is useful for:

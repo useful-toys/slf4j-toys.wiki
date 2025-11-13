@@ -8,23 +8,28 @@ through SLF4J, the `Watcher` provides an easy way to observe an application's ru
 The watcher is very elementary, but answers some fundamental questions:
 
 * Is the JVM running?
-* Does JVM have enough memory and cpu power?
-* When does the application require more memory ou cpu power?
-* Aproximately when did the JVM run out of memory ou cpu power?
+* Does the JVM have enough memory and CPU power?
+* When does the application require more memory and CPU power?
+* Approximately when did the JVM run out of memory or CPU power?
 
-## Core Concepts
+## How It Works
 
-The `Watcher` is a `Runnable` task that, when executed, **collects Metrics** and prints to a configured SLF4J logger:
+The `Watcher` is a `Runnable` task that, when executed, collects metrics about the state of the Java runtime and logs them to a configured SLF4J logger. For each execution, it generates two log entries:
 
-* a **human-readable summary** (`INFO` level and `MSG_WATCHER` slf4j marker)
-* a **machine-parseable data** JSON 5 string (`TRACE` level and `DATA_WATCHER`slf4j marker) .
+* a **human-readable summary** (at `INFO` level with the `MSG_WATCHER` SLF4J marker)
+* a **machine-parseable data** string in JSON5 format (at `TRACE` level with the `DATA_WATCHER` SLF4J marker)
+
+This dual-logging approach caters to both human operators and automated log analysis tools, following the design principles of `slf4j-toys`.
 
 ## Collected Data
 
-By default, the `Watcher` collects basic runtime memory information, which includes used, total, and max memory.
-Further, if enabled in configuration, the `Watcher` may collect system load information and statistics for garbage
-collection, class loading and
-JIT compilation.
+By default, the `Watcher` collects basic runtime memory information (used, total, and max heap). However, it can be configured to capture a wider range of metrics, including:
+
+*   **Memory**: Reports memory usage (min, current, max heap).
+*   **CPU**: Reports CPU usage.
+*   **Classloading**: Reports classloader statistics.
+*   **Garbage Collection**: Reports garbage collector statistics.
+*   **JIT Compilation**: Reports statistics on the Just-In-Time compiler.
 
 **Log Example**:
 
@@ -33,31 +38,48 @@ JIT compilation.
 15/12/26 18:50 INFO watcher - Memory: 3,3MB 62,4MB 908,1MB; System load: 56
 ```
 
-It is possible to enable a much wider range of metrics, including CPU load, garbage collection, and detailed memory pool
-stats. These are disabled by default to minimize overhead but can be activated via `SystemConfig` properties.
+These additional metrics are disabled by default to minimize overhead but can be activated via configuration. For a full list, please see the **Watcher Configuration** documentation.
 
-For a full list of available metrics and how to enable them, please see the **`SystemConfig` Properties** section under
-**Configuration**.
+## Correlation and Identification
 
-## Correlation and Ordering
+To facilitate log analysis, especially in distributed environments, each `Watcher` event is tagged with two important identifiers:
 
-In addition to performance metrics, every `Watcher`, if enabled in configuration, log event may contain two important
-fields for tracking and
-analysis:
+* **`runtimeUuid`**: A unique identifier (UUID) generated once per JVM instance. This allows you to correlate all logs originating from the same application instance, which is essential when logs from multiple services or cluster nodes are aggregated.
 
-* **`sessionUuid`**: A unique identifier generated once per JDK instance. This is essential in distributed
-  environments (like microservices or clustered applications) where logs from multiple instances are aggregated. You can
-  use this UUID to filter logs and analyze the behavior of a specific JDK instance.
-
-* **`position`**: A simple counter (`long`) that starts at 1 and increments for each `Watcher` event within a given
-  session. This allows you to reliably order log messages chronologically, even if log collection systems receive them
-  out of order.
+* **`count`**: A counter (`long`) that tracks the number of times the runtime status has been reported by a `Watcher` instance. This allows you to reliably order log messages chronologically.
 
 These fields are crucial for making sense of logs in a complex, multi-instance environment.
 
-## Usage Patterns
+## Usage
 
-There are several ways to use the `Watcher`, depending on your application's architecture.
+You can use the `Watcher` in several ways, depending on your application's needs.
 
-1) `WatcherSingleton`: The Quick and Simple Approach
-2) 
+### Manual Instantiation
+
+For full control, you can instantiate and manage the `Watcher` yourself. This is the foundation for framework integration and custom scheduling.
+
+```java
+// Create a Watcher that logs to the "myApp.health" logger
+Watcher myWatcher = new Watcher("myApp.health");
+
+// Run it once manually
+myWatcher.run();
+```
+
+### Automated Scheduling
+
+For most applications, you'll want to run the `Watcher` periodically. While `slf4j-toys` provides helpers for simple applications (`WatcherSingleton`), for enterprise applications, it's best to use your framework's scheduling capabilities.
+
+*   **Spring Boot**: Use the `@Scheduled` annotation.
+*   **Java EE / Jakarta EE**: Use `@Schedule` with an EJB Timer.
+
+For detailed examples, see the specific use case documentation.
+
+## See Also
+
+*   [Watcher Configuration](Watcher-configuration.md)
+*   [Use Case: `WatcherSingleton` for Simple Applications](Watcher-use-case-singleton.md)
+*   [Use Case: Integration with Spring Boot](Watcher-use-case-spring-boot.md)
+*   [Use Case: Integration with Java EE / Jakarta EE](Watcher-use-case-javaee.md)
+*   [Use Case: On-Demand Monitoring with `WatcherServlet`](Watcher-use-case-servlet.md)
+*   [Advanced Logger Configuration](Watcher-logger-configuration.md)

@@ -1,4 +1,4 @@
-# Watcher use case 1: `WatcherSingleton`: The Quick and Simple Approach
+# Use Case: `WatcherSingleton` for Simple Applications
 
 For simple, standalone applications, the `WatcherSingleton` is the most convenient method. It manages a shared,
 scheduled `Watcher` instance with minimal setup.
@@ -18,9 +18,7 @@ import org.usefultoys.slf4j.watcher.WatcherSingleton;
 WatcherSingleton.startDefaultWatcherExecutor();
 
 // At application shutdown
-WatcherSingleton.
-
-stopDefaultWatcherExecutor();
+WatcherSingleton.stopDefaultWatcherExecutor();
 ```
 
 **Using the Timer (Legacy):**
@@ -32,11 +30,7 @@ import org.usefultoys.slf4j.watcher.WatcherSingleton;
 WatcherSingleton.startDefaultWatcherTimer();
 
 // At application shutdown
-WatcherSingleton.
-
-stopDefaultWatcherTimer();
+WatcherSingleton.stopDefaultWatcherTimer();
 ```
 
-> **Note**: While `WatcherSingleton` is excellent for simple cases, it is **not recommended for container-managed
-> environments** like Java EE or Spring. In those cases, it's better to let the container manage the lifecycle of
-> scheduled tasks.
+> **Note**: `WatcherSingleton` is excellent for simple cases. For container-managed environments like Java EE or Spring, it's better to let the container manage the lifecycle of scheduled tasks.

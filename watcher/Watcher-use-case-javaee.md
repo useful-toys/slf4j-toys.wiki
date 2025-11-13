@@ -1,4 +1,4 @@
-# Use case 3: Integration with Modern Frameworks
+# Use Case: Integration with Java EE / Jakarta EE
 
 In enterprise and microservice environments, task scheduling should be handled by the framework to ensure proper
 lifecycle management, thread pooling, and context propagation.
