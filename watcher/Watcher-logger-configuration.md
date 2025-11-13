@@ -103,3 +103,5 @@ Then, configure your `logback.xml` to redirect logs from any logger starting wit
     </root>
 </configuration>
 ```
+
+#See also [Logback Extensions to format log messages with colors and semantics](../Logback-extensions.md)
