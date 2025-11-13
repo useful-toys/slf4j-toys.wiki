@@ -1,7 +1,6 @@
 # Logging as Streams
 
-The primary motivation for this feature is to allow the creation of large, structured, or complex log messages as a single, cohesive log entry. Instead of generating many small log messages, you can use a stream to build a detailed, multi-line message.
-This is ideal for logging structured data, such as tables with aligned columns or comma-separated values (CSV). The resulting single log entry is easy to read and can be copied and pasted directly into other tools, like a spreadsheet, for more detailed analysis.
+The primary motivation for this feature is to allow the creation of large, structured, or complex log messages as a single, cohesive log entry. Instead of generating many small log messages, you can use a stream to build a detailed, multi-line message. This is ideal for logging structured data, such as tables with aligned columns or comma-separated values (CSV). The resulting single log entry is easy to read and can be copied and pasted directly into other tools, like a spreadsheet, for more detailed analysis.
 
 The secondary motivation is to allow logging of binary data (as long as certain conditions are met).
 
@@ -9,7 +8,7 @@ Using a `PrintStream` for logging is particularly convenient as it allows the us
 
 The `LoggerFactory` provides `get<Level>PrintStream()` and `get<Level>OutputStream()` methods for all standard log levels (e.g., `getInfoPrintStream()`, `getDebugPrintStream()`).
 
-> Important:
+> **Important:**
 > The log message is buffered and written to the logger only when the stream is closed.
 
 Usually, you would use a `try-with-resources` block to ensure the stream is closed.
@@ -172,7 +171,7 @@ public class QrCodeService {
             imageLogger.error("Failed to log QR code image", e);
         }
         // When the stream is closed, the byte[] is passed to the logging framework.
-        // The "ImageLogger" appender must be configured to write this data to a file 
+        // The "ImageLogger" appender must be configured to write this data to a file
         // like "qrcode-123.png", without any text formatting.
     }
 }

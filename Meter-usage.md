@@ -1,7 +1,7 @@
 # Meter API Documentation
 
-The `Meter` is the flagship component of *slf4j-toys*, designed to bring semantic clarity and structured data to your
-application logs. It goes beyond traditional log levels by explicitly tracking the outcome of operations, providing rich
+The `Meter` is the flagship component of `slf4j-toys`, designed to bring **semantic clarity** and **structured data** to your
+application logs. It goes beyond traditional log levels by explicitly tracking the **lifecycle** of operations, providing rich
 context, and enabling statistical analysis without complex external monitoring tools.
 
 ## Design Philosophy: Semantic Logging for Operations
@@ -11,30 +11,30 @@ message like "Executing user registration..." doesn't tell you if it was a succe
 technical failure. Relying on developers to consistently follow custom logging patterns for outcomes is notoriously
 difficult and leads to ambiguous, hard-to-parse logs.
 
-The `Meter` addresses this by providing a structured API that forces clarity:
+The `Meter` addresses this by providing a structured API that forces clarity through explicit **lifecycle** statuses:
 
-* **`OK`**: The operation succeeded as intended to achieve its goal. This is the expected outcome.
-* **`REJECT`**: The operation terminated as expected, but did not achieve its goal (e.g., a business rule rejection).
-  This is a *predicted* outcome, not a technical error.
-* **`FAIL`**: The operation failed due to an *unexpected* technical error.
+*   **`OK`**: The operation succeeded as intended, achieving its primary goal. This is the expected outcome.
+*   **`REJECT`**: The operation terminated as expected, but did not achieve its goal (e.g., a business rule rejection).
+    This is a *predicted* outcome, not a technical error.
+*   **`FAIL`**: The operation failed due to an *unexpected* technical error.
 
-This semantic logging allows you to understand the "story" of each operation directly from your logs, making debugging,
+This **semantic logging** allows you to understand the "story" of each operation directly from your logs, making debugging,
 monitoring, and auditing significantly easier.
 
-The sequence of all logging messages tells you the story of what has happend while the application was running.
+The sequence of all logging messages tells you the story of what has happened while the application was running.
 
 ## Core Concepts
 
-A `Meter` tracks the lifecycle of a single operation, from its creation to its final outcome.
+A `Meter` tracks the **lifecycle** of a single operation, from its creation to its final outcome.
 
 ### 1. Operation Lifecycle: `start()`, `ok()`, `reject()`, `fail()`
 
-Every operation tracked by a `Meter` follows a simple lifecycle:
+Every operation tracked by a `Meter` follows a simple **lifecycle**:
 
-* **`MeterFactory.getMeter(...).start()`**: Marks the beginning of an operation, recording its start time.
-* **`m.ok(...)`**: Marks a successful completion achieving the operation's goal.
-* **`m.reject(...)`**: Marks a completion where the operation was rejected (e.g., invalid business preconditions).
-* **`m.fail(...)`**: Marks a completion due to an unexpected error.
+*   **`MeterFactory.getMeter(...).start()`**: Marks the beginning of an operation, recording its start time.
+*   **`m.ok(...)`**: Marks a successful completion, achieving the operation's goal.
+*   **`m.reject(...)`**: Marks a completion where the operation was rejected (e.g., due to invalid business preconditions).
+*   **`m.fail(...)`**: Marks a completion due to an unexpected technical error.
 
 **Example:**
 
@@ -52,7 +52,7 @@ try {
 
 ### Log Levels and Message Visibility
 
-Each moment of the operation's lifecycle is recorded by a log message: `start`, `progress`, `ok`, `fail`, `reject`. The visibility of these messages depends on the underlying SLF4J Logger's configured level. Not all messages will always be reported.
+Each moment of the operation's **lifecycle** is recorded by a log message: `start`, `progress`, `ok`, `fail`, `reject`. The visibility of these messages depends on the underlying SLF4J Logger's configured level. Not all messages will always be reported.
 
 *   **DEBUG**: If the Logger's level is `DEBUG`, all messages will be reported: `start`, `progress`, `ok`, `reject`, and `fail`.
 *   **INFO**: If the Logger's level is `INFO`, the `start` message will be omitted. Only `progress`, `ok`, `reject`, or `fail` messages will be generated. Typically, `INFO` level is desired as it provides a clear overview of operation outcomes (success or failure) without the initial `start` noise.
@@ -62,13 +62,13 @@ Each moment of the operation's lifecycle is recorded by a log message: `start`, 
 
 Each `Meter` instance is uniquely identified and tracked, enabling powerful correlation and statistical analysis:
 
-* **`category`**: Derived from the logger name (e.g., `com.mycompany.service.OrderService`).
-* **`operation`**: A specific name for the task (e.g., `"processOrder"`).
-* **`sessionUuid`**: A unique ID for the application instance (inherited from `Session`), crucial for correlating logs
-  across distributed systems.
-* **`position`**: An atomic counter that increments for each execution of a specific `category/operation` pair. This
-  allows you to know if a log entry is for the 1st, 5th, or 1000th execution of that operation within the application's
-  lifetime.
+*   **`category`**: Derived from the logger name (e.g., `com.mycompany.service.OrderService`).
+*   **`operation`**: A specific name for the task (e.g., `"processOrder"`).
+*   **`sessionUuid`**: A unique ID for the application instance (inherited from `Session`), crucial for correlating logs
+    across distributed systems.
+*   **`position`**: An atomic counter that increments for each execution of a specific `category/operation` pair. This
+    allows you to know if a log entry is for the 1st, 5th, or 1000th execution of that operation within the application's
+    lifetime.
 
 This combination (`sessionUuid`, `category`, `operation`, `position`) provides a unique identifier for every single
 operation execution, allowing for precise tracking and statistical analysis without needing complex external monitoring
@@ -96,8 +96,8 @@ if (cacheHit) {
 The `Meter` automatically measures the execution time of an operation. You can define a `timeLimit` to automatically
 flag slow operations.
 
-* **`m.limitMilliseconds(200)`**: Sets a warning threshold of 200ms. If the operation takes longer, its `OK` status will
-  be logged as `OK (Slow)`.
+*   **`m.limitMilliseconds(200)`**: Sets a warning threshold of 200ms. If the operation takes longer, its `OK` status will
+    be logged as `OK (Slow)`.
 
 ### 5. Contextual Data: `ctx()`
 
@@ -124,10 +124,10 @@ It is generally recommended to add relevant operation parameters to the context 
 For long-running operations that involve multiple steps or iterations, the `Meter` can track progress and report it
 periodically.
 
-* **`m.iterations(100)`**: Declares that the operation has 100 expected iterations.
-* **`m.inc()` / `m.incBy(n)` / `m.incTo(n)`**: Increments the current iteration count.
-* **`m.progress()`**: Logs a progress message periodically (controlled by `MeterConfig.progressPeriodMilliseconds`),
-  showing current iteration, speed, and estimated time.
+*   **`m.iterations(100)`**: Declares that the operation has 100 expected iterations.
+*   **`m.inc()` / `m.incBy(n)` / `m.incTo(n)`**: Increments the current iteration count.
+*   **`m.progress()`**: Logs a progress message periodically (controlled by `MeterConfig.progressPeriodMilliseconds`),
+    showing current iteration, speed, and estimated time.
 
 ### 7. Automatic Cleanup with `try-with-resources`
 
@@ -169,7 +169,7 @@ Key validation heuristics include:
 *   **Operation Finalization**: The `Meter` tracks whether every started operation is eventually finalized with an `ok()`, `fail()`, or `reject()` call. If a `Meter` instance is garbage-collected without being explicitly finalized, a warning or error message will be logged, indicating a potential leak or unhandled operation outcome. This is especially important when not using the `try-with-resources` pattern.
 *   **Invalid Parameters**: The API also performs checks for invalid parameters passed to its methods (e.g., null arguments where not permitted, or out-of-range values).
 
-These logged error messages are crucial for developers to quickly identify and correct issues in their code related to `Meter` usage, ensuring the integrity and completeness of the application's semantic logs.
+These logged error messages are crucial for developers to quickly identify and correct issues in their code related to `Meter` usage, ensuring the integrity and completeness of the application's **semantic logs**.
 
 ## Usage Examples
 
@@ -382,8 +382,8 @@ When you create a `Meter` (e.g., `MeterFactory.getMeter(LOGGER, "myOperation")`)
 as its base category. You can then apply prefixes and suffixes to direct human-readable messages (logged at `DEBUG`/
 `INFO`/`WARN`/`ERROR` levels) and encoded data messages (logged at `TRACE` level) to different loggers.
 
-* **Human-readable messages**: Go to `[messagePrefix][baseLoggerName][messageSuffix]`
-* **Encoded data messages**: Go to `[dataPrefix][baseLoggerName][dataSuffix]`
+*   **Human-readable messages**: Go to `[messagePrefix][baseLoggerName][messageSuffix]`
+*   **Encoded data messages**: Go to `[dataPrefix][baseLoggerName][dataSuffix]`
 
 These prefixes/suffixes are configured via `MeterConfig` properties (e.g., `slf4jtoys.meter.message.prefix`,
 `slf4jtoys.meter.data.prefix`).
@@ -393,13 +393,13 @@ These prefixes/suffixes are configured via `MeterConfig` properties (e.g., `slf4
 Every log message produced by the `Meter` includes a specific SLF4J `Marker`. These markers are crucial for advanced
 filtering and routing in logging frameworks like Logback.
 
-* **`METER_MSG_START`**: For `start()` messages.
-* **`METER_MSG_OK`**: For `ok()` messages.
-* **`METER_MSG_SLOW_OK`**: For `ok()` messages that exceeded the time limit.
-* **`METER_MSG_REJECT`**: For `reject()` messages.
-* **`METER_MSG_FAIL`**: For `fail()` messages.
-* **`METER_MSG_PROGRESS`**: For `progress()` messages.
-* **`METER_DATA_START`**, **`METER_DATA_OK`**, etc.: Corresponding markers for the `TRACE` level encoded data messages.
+*   **`METER_MSG_START`**: For `start()` messages.
+*   **`METER_MSG_OK`**: For `ok()` messages.
+*   **`METER_MSG_SLOW_OK`**: For `ok()` messages that exceeded the time limit.
+*   **`METER_MSG_REJECT`**: For `reject()` messages.
+*   **`METER_MSG_FAIL`**: For `fail()` messages.
+*   **`METER_MSG_PROGRESS`**: For `progress()` messages.
+*   **`METER_DATA_START`**, **`METER_DATA_OK`**, etc.: Corresponding markers for the `TRACE` level encoded data messages.
 
 These markers, along with the custom Logback converters (`%status`, `%highlightStatus`, `%highlightMessage`), allow you
 to create highly visual and filterable log outputs. For more details on using these markers and converters, refer to

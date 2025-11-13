@@ -24,7 +24,6 @@
 * **[[Logback Extensions|Logback-extensions]]**
 
 * [[Utilities|Utilities]]
-* [[SLF4J-TOYS vs Speed4J|slf4j-toys-vs-speed4j]]
 
 **More on SLF4J-TOYS**
 * [Releases](https://github.com/useful-toys/slf4j-toys/releases)

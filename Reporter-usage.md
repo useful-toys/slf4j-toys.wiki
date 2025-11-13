@@ -1,6 +1,6 @@
 # Reporter API Documentation
 
-The `Reporter` is a diagnostic tool in *slf4j-toys* designed to generate and log comprehensive reports about the application's runtime environment. It provides a summary of the underlying JVM and system when investigating issues. It is particularly useful for capturing a snapshot of the system configuration at application startup, which can be invaluable for troubleshooting environment-related problems.
+The `Reporter` is a diagnostic tool in `slf4j-toys` designed to generate and log comprehensive reports about the application's runtime environment. It provides a summary of the underlying JVM and system when investigating issues. It is particularly useful for capturing a snapshot of the system configuration at application startup, which can be invaluable for troubleshooting environment-related problems.
 
 The `Reporter` is a minimalist, embedded solution for teams that need to understand the environment where their application is running without resorting to external, and often complex, monitoring agents.
 

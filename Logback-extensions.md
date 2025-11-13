@@ -5,19 +5,19 @@ The `org.usefultoys.slf4j.logback` package provides a set of custom Logback `Con
 ## Core Concepts
 
 Logback allows you to define custom keywords (called "conversion words") for your log patterns. This package provides converters that you can register to add the following capabilities:
-*   **Status Formatting**: Display a short, aligned status word based on the `Meter`'s state (e.g., `OK`, `FAIL`, `SLOW`).
+*   **Status Formatting**: Display a short, aligned status word based on the `Meter`'s **lifecycle** state (e.g., `OK`, `FAIL`, `SLOW`).
 *   **Color Highlighting**: Apply colors to the status or the entire log message based on the event's `Marker` or log level, making it easy to spot important events like errors or slow operations.
 
 ## Design Philosophy: Replacing Log Level with Meter Status
 
-A core design principle of `slf4j-toys` is to provide richer, more semantic information than standard log levels can offer. While `INFO`, `WARN`, and `ERROR` are useful, they don't fully describe the business outcome of an operation.
+A core design principle of `slf4j-toys` is to provide richer, more **semantic information** than standard log levels can offer. While `INFO`, `WARN`, and `ERROR` are useful, they don't fully describe the business outcome of an operation.
 *   Does `INFO` mean success, or just a step in a process?
 *   Is a `WARN` a technical problem, or a business-level rejection that is expected?
 
-The `Meter` component solves this by providing explicit statuses like `OK`, `FAIL`, `REJECT`, and `SLOW`. The converters in this package are designed to bring that semantic richness directly into your logs, replacing the generic log level.
+The `Meter` component solves this by providing explicit **lifecycle** statuses like `OK`, `FAIL`, `REJECT`, and `SLOW`. The converters in this package are designed to bring that semantic richness directly into your logs, effectively replacing the generic log level.
 
-The `StatusConverter` (`%status`) is the key to this. It is designed to be a "smart" replacement for `%level`:
-1.  If a log event comes from a `Meter`, it displays the `Meter`'s status (e.g., `OK`, `FAIL`).
+The `StatusConverter` (`%status`) is key to this. It is designed to be a "smart" replacement for `%level`:
+1.  If a log event comes from a `Meter`, it displays the `Meter`'s **lifecycle** status (e.g., `OK`, `FAIL`).
 2.  If the log event is a standard one (e.g., `logger.info("Application starting...")`), it intelligently **falls back** to displaying the standard log level (`INFO`).
 
 This allows you to completely replace `%level` with `%status` in your log pattern, creating a cleaner and more informative log output without losing information for standard log messages.
@@ -26,12 +26,12 @@ This allows you to completely replace `%level` with `%status` in your log patter
 
 ### 1. `StatusConverter`
 *   **Conversion Word**: `status`
-*   **Description**: A smart replacement for Logback's `%level`. It inspects the SLF4J `Marker` and outputs a `Meter` status if available; otherwise, it falls back to the standard log level.
+*   **Description**: A smart replacement for Logback's `%level`. It inspects the SLF4J `Marker` and outputs a `Meter` **lifecycle** status if available; otherwise, it falls back to the standard log level.
 *   **Output Examples**: `START`, `OK`, `FAIL`, `SLOW`, `REJECT`, `INFO`, `WARN`.
 
 ### 2. `StatusHighlightConverter`
 *   **Conversion Word**: `highlightStatus`
-*   **Description**: A composite converter that wraps another pattern (typically `%status`) and colors its output based on the `Meter` status or log level.
+*   **Description**: A composite converter that wraps another pattern (typically `%status`) and colors its output based on the `Meter` **lifecycle** status or log level.
     *   `OK` becomes bright green.
     *   `FAIL` becomes bright red.
     *   `SLOW` becomes bright yellow.
@@ -64,7 +64,7 @@ First, you must tell Logback about the new conversion words and which classes ha
 
 ### Step 2: Use the Converters in a Pattern
 
-The recommended approach is to replace the standard `%level` keyword with the new `%status` keyword to get richer semantic information.
+The recommended approach is to replace the standard `%level` keyword with the new `%status` keyword to get richer **semantic information**.
 
 This example shows a pattern for a console appender that implements this philosophy.
 
@@ -105,4 +105,4 @@ With the configuration above, your console logs become much more descriptive:
 10:00:01.234 [bright red]ERROR [/bright red] com.example.DBConnector   [red]Failed to connect to database.[/red]
 ```
 
-This makes the log output significantly easier to parse visually, allowing you to distinguish between business-level outcomes and standard application lifecycle events at a glance.
+This makes the log output significantly easier to parse visually, allowing you to distinguish between business-level outcomes and standard application **lifecycle** events at a glance.

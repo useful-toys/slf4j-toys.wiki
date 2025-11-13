@@ -109,14 +109,6 @@ dependencies {
 * Small footprint.
 * Takes advantage of the SLF4J API capabilities and Logback features.
 
-## Further Information
-
-* [Using the `Meter` for semantic logging](docs/Meter-usage.md)
-* [Using the `Watcher` to monitor your application healt and resource usage](docs.md)
-* [Using the `Reporter` to generate reports about your host environment](docs/Reporter-usage.md)
-* [Using the `Logback Extensions` for semantig and colorful log messagens](docs/Logback-extensions.md)
-
 ## Similar Projects
 
-*   [Perf4J](https://github.com/perf4j/perf4j): A performance logging library for Java.
-*   [Speed4J](https://github.com/jalkanen/speed4j): A continuation and enhancement of Perf4J. See [comparison between slf4j-toys and Speed4J](docs/slf4j-toys-vs-speed4j.md).
+*   [Speed4J](https://github.com/jalkanen/speed4j): A continuation and enhancement of Perf4J. See [comparison between slf4j-toys and Speed4J](slf4j-toys-vs-speed4j.md).

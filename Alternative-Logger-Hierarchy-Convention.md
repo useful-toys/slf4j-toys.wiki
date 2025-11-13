@@ -1,6 +1,6 @@
 # An Alternative Convention for Logger Naming
 
-The `org.usefultoys.slf4j.LoggerFactory` is a utility class in *slf4j-toys* that serves as an enhanced alternative to the standard `org.slf4j.LoggerFactory`. It provides convenient methods for three primary purposes:
+The `org.usefultoys.slf4j.LoggerFactory` is a utility class in `slf4j-toys` that serves as an enhanced alternative to the standard `org.slf4j.LoggerFactory`. It provides convenient methods for three primary purposes:
 
 1.  Creating loggers with a consistent, hierarchical naming structure.
 2.  Supporting an alternative logger naming and hierarchy convention.
@@ -10,7 +10,7 @@ This allows for more organized logger management and better integration with lib
 
 ## An Alternative Convention for Logger Naming
 
-While the standard Java ecosystem practice is to name loggers using the fully qualified class name (e.g., `com.mycompany.service.UserService`), we propose a different approach that favors clarity, brevity, and an explicitly declared structure.
+While the standard Java ecosystem practice is to name loggers using the fully qualified class name (e.g., `com.mycompany.service.UserService`), we propose a different approach that favors clarity, brevity, and an explicitly declared structure. This approach aligns with the **semantic logging** principles of `slf4j-toys`.
 
 This convention is built on a few core principles:
 
@@ -47,6 +47,7 @@ public class UserService {
         logger.info("Executing a method in the user service.");
         // You can now configure logging for "my-app" or "my-app.service"
     }
+    // For more details on hierarchical logger creation, refer to the LoggerFactory Usage documentation.
 }
 ```
 
@@ -68,7 +69,7 @@ import org.slf4j.Logger;
 public class UserService {
     // Logger will be named "com.mycompany.service.UserService"
     private static final Logger logger = LoggerFactory.getLogger(UserService.class);
-    
+
     // As an alternative, you can also use a custom shorter name:
     private static final Logger logger2 = LoggerFactory.getLogger("service.UserService");
 
@@ -91,7 +92,7 @@ import org.slf4j.Logger;
 
 public class UserService {
     private static final Logger logger = LoggerFactory.getLogger(UserService.class);
-    
+
     // Logger will be named "com.mycompany.service.UserService.database"
     private static final Logger dbLogger = LoggerFactory.getLogger(UserService.class, "database");
 

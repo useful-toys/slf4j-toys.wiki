@@ -1,6 +1,6 @@
-LoggerFactory Extensions
+# LoggerFactory Extensions
 
-The `org.usefultoys.slf4j.LoggerFactory` is a utility class in *slf4j-toys* that serves as an enhanced alternative to the standard `org.slf4j.LoggerFactory`. It provides convenient methods for two primary purposes:
+The `org.usefultoys.slf4j.LoggerFactory` is a utility class in `slf4j-toys` that serves as an enhanced alternative to the standard `org.slf4j.LoggerFactory`. It provides convenient methods for two primary purposes:
 1.  Creating loggers with a consistent, hierarchical naming structure.
 2.  Generating large, structured log messages (such as tables or formatted data) as a single log entry by adapting standard Java `OutputStream` and `PrintStream` objects to the SLF4J framework.
 
@@ -14,7 +14,7 @@ The `LoggerFactory` provides several overloaded `getLogger()` methods to simplif
 
 ### Use Case 1: Get Logger by Class or by Name
 
-This is the most common and standard way to get a logger, named after the fully qualified class name or an arbitray name.
+This is the most common and standard way to get a logger, named after the fully qualified class name or an arbitrary name.
 
 **Example:**
 ```java
@@ -33,7 +33,7 @@ public class UserService {
 }
 ```
 
-# Use Case 2: Get Logger for a Specific Feature or Sub-component
+### Use Case 2: Get Logger for a Specific Feature or Sub-component
 
 Sometimes, you want to create a "child" logger nested under a class logger to control the logging for a specific feature more granularly.
 
@@ -46,7 +46,7 @@ import org.slf4j.Logger;
 
 public class UserService {
     private static final Logger logger = LoggerFactory.getLogger(UserService.class);
-    
+
     // Logger will be named "com.mycompany.service.UserService.database"
     private static final Logger dbLogger = LoggerFactory.getLogger(UserService.class, "database");
 
@@ -77,3 +77,4 @@ public class DatabaseHelper {
 ```
 
 ## 2. Redirecting Streams to SLF4J
+For details on this feature, please refer to the [[Logging as Streams|Logging-as-stream]] documentation.
