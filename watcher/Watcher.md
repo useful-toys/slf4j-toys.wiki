@@ -68,8 +68,9 @@ myWatcher.run();
 
 ### Automated Scheduling
 
-For most applications, you'll want to run the `Watcher` periodically. While `slf4j-toys` provides helpers for simple applications (`WatcherSingleton`), for enterprise applications, it's best to use your framework's scheduling capabilities.
+For most applications, you'll want to run the `Watcher` periodically. `slf4j-toys` provides two built-in controllers for simple applications (`WatcherExecutorController` and `WatcherTimerController`); for enterprise applications, it's best to use your framework's scheduling capabilities.
 
+*   **Built-in controllers**: `WatcherExecutorController` (recommended) or `WatcherTimerController` for standalone apps.
 *   **Spring Boot**: Use the `@Scheduled` annotation.
 *   **Java EE / Jakarta EE**: Use `@Schedule` with an EJB Timer.
 
@@ -78,7 +79,7 @@ For detailed examples, see the specific use case documentation.
 ## See Also
 
 *   [Watcher Configuration](Watcher-configuration.md)
-*   [Use Case: `WatcherSingleton` for Simple Applications](Watcher-use-case-singleton.md)
+*   [Use Case: Built-in Controllers for Simple Applications](Watcher-use-case-singleton.md)
 *   [Use Case: Integration with Spring Boot](Watcher-use-case-spring-boot.md)
 *   [Use Case: Integration with Java EE / Jakarta EE](Watcher-use-case-javaee.md)
 *   [Use Case: On-Demand Monitoring with `WatcherServlet`](Watcher-use-case-servlet.md)

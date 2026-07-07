@@ -4,13 +4,13 @@ The `Watcher`'s behavior is highly configurable via Java System Properties. Thes
 
 ## `WatcherConfig` Properties
 
-These properties control the behavior of the `WatcherSingleton`, including its schedule and logger naming. They are configured through Java System Properties but can be overridden programmatically.
+These properties control the behavior of the built-in push controllers (`WatcherExecutorController`, `WatcherTimerController`), including their schedule and logger naming. They are configured through Java System Properties but can be overridden programmatically. Values are read when a controller is created via `create()`.
 
-| Property                           | Default Value     | Description                                                                                             |
-|:-----------------------------------|:------------------|:--------------------------------------------------------------------------------------------------------|
-| `slf4jtoys.watcher.name`           | `watcher`         | The base name for the logger used by `WatcherSingleton`.                                                |
-| `slf4jtoys.watcher.delay`          | `60000` (1 min)   | The initial delay before the `WatcherSingleton` runs for the first time. Supports units: `ms`, `s`, `m`, `h`. |
-| `slf4jtoys.watcher.period`         | `600000` (10 min) | The interval between subsequent runs of the `WatcherSingleton`. Supports units.                           |
+| Property                           | Default Value     | Description                                                                                                       |
+|:-----------------------------------|:------------------|:------------------------------------------------------------------------------------------------------------------|
+| `slf4jtoys.watcher.name`           | `watcher`         | The base name for the logger and the watcher thread used by the controllers.                                      |
+| `slf4jtoys.watcher.delay`          | `60000` (1 min)   | The initial delay before the controller runs the watcher for the first time. Supports units: `ms`, `s`, `m`, `h`. |
+| `slf4jtoys.watcher.period`         | `600000` (10 min) | The interval between subsequent runs of the watcher. Supports units.                                              |
 | `slf4jtoys.watcher.data.enabled`   | `false`           | Set to `true` to enable `TRACE` level logs containing machine-parseable data.                           |
 | `slf4jtoys.watcher.message.prefix` | `""` (empty)      | A prefix added to the logger name for human-readable `INFO` messages.                                   |
 | `slf4jtoys.watcher.message.suffix` | `""` (empty)      | A suffix added to the logger name for human-readable `INFO` messages.                                   |
