@@ -19,16 +19,13 @@ You can further customize this by adding prefixes and suffixes to the logger nam
 
 ## Advanced Logback Configuration Examples
 
-Here are two methods to separate the machine-parseable data logs (`TRACE` level) into a dedicated file.
+Here are two methods to separate the machine-parseable data logs (`TRACE` level) into a dedicated file. In both cases, enable the data stream by setting the data logger to `TRACE` in your logging framework; there is no separate watcher flag.
 
 ### Method 1: Filtering by Marker
 
 This approach uses Logback's `MarkerFilter` to precisely identify data logs, regardless of the logger's name.
 
-First, ensure data logging is enabled via a system property:
-`-Dslf4jtoys.watcher.data.enabled=true`
-
-Then, configure your `logback.xml`:
+Configure your `logback.xml` with the data logger at `TRACE`:
 
 ```xml
 <configuration>
@@ -64,13 +61,10 @@ Then, configure your `logback.xml`:
 
 This approach uses a configuration property to add a specific prefix to the data logger's name. You then configure Logback to capture all logs under that name.
 
-First, configure the prefix and enable data logging via system properties:
-`-Dslf4jtoys.watcher.data.enabled=true`
+First, configure the prefix via system properties:
 `-Dslf4jtoys.watcher.data.prefix=data.`
 
-This will cause data logs from a watcher named `my-app` to be sent to a logger named `data.my-app`.
-
-Then, configure your `logback.xml` to redirect logs from any logger starting with `data.` to a specific file.
+Then set the data logger to `TRACE` in your `logback.xml`. This will cause data logs from a watcher named `my-app` to be sent to a logger named `data.my-app`.
 
 ```xml
 <configuration>

@@ -14,11 +14,12 @@ configured through Java System Properties but can be overridden programmatically
 | `slf4jtoys.watcher.name`           | `watcher`         | The default watcher logger name, used unless a controller or servlet is given an explicit name.         |
 | `slf4jtoys.watcher.delay`          | `60000` (1 min)   | The default initial delay before a controller's first run. Supports units: `ms`, `s`, `m`, `h`.          |
 | `slf4jtoys.watcher.period`         | `600000` (10 min) | The default interval between subsequent runs of a controller. Supports units.                            |
-| `slf4jtoys.watcher.data.enabled`   | `false`           | Set to `true` to enable `TRACE` level logs containing machine-parseable data.                           |
 | `slf4jtoys.watcher.message.prefix` | `""` (empty)      | A prefix added to the logger name for human-readable `INFO` messages.                                   |
 | `slf4jtoys.watcher.message.suffix` | `""` (empty)      | A suffix added to the logger name for human-readable `INFO` messages.                                   |
 | `slf4jtoys.watcher.data.prefix`    | `""` (empty)      | A prefix added to the logger name for machine-parseable `TRACE` messages.                               |
 | `slf4jtoys.watcher.data.suffix`    | `""` (empty)      | A suffix added to the logger name for machine-parseable `TRACE` messages.                               |
+
+Machine-parseable data logs are emitted at `TRACE` level. They are enabled by configuring the underlying logging framework (e.g., Logback) to allow `TRACE` on the data logger; there is no separate `dataEnabled` flag.
 
 You can use prefixes and suffixes to route human-readable summaries and machine-parseable data to different loggers, allowing separate handling in your logging configuration.
 
@@ -36,11 +37,10 @@ These properties control which metrics are collected from the JVM's `MXBean`s. T
 
 ## Example Configuration
 
-To run the default watcher every 5 minutes, collect CPU and detailed memory metrics, and send machine-parseable data logs to a separate logger, start your application with these flags:
+To run the default watcher every 5 minutes, collect CPU and detailed memory metrics, and send machine-parseable data logs to a separate logger, start your application with these flags and configure the data logger for `TRACE` in your logging framework (e.g., Logback):
 
 ```bash
 java -Dslf4jtoys.watcher.period=5m \
-     -Dslf4jtoys.watcher.data.enabled=true \
      -Dslf4jtoys.watcher.data.prefix=data. \
      -Dslf4jtoys.usePlatformManagedBean=true \
      -Dslf4jtoys.useMemoryManagedBean=true \
