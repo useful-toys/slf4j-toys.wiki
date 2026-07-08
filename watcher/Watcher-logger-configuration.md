@@ -1,4 +1,4 @@
-# dvanced Logger Configuration
+# Advanced Logger Configuration
 
 The `Watcher` uses standard SLF4J logging, which gives you strong control over how and where its logs are written. This document provides examples of advanced logging configurations using Logback.
 
@@ -13,7 +13,7 @@ This allows you to, for example, send human-readable logs to the console while r
 
 ## Logger Naming
 
-When you create a `Watcher`, you provide a base name for its logger (e.g., `"app-health"`). The `WatcherSingleton` uses a default name of `"watcher"`, which can be overridden by the `slf4jtoys.watcher.name` system property.
+When you create a `Watcher`, you provide a base name for its logger (e.g., `"app-health"`). `WatcherConfig` defaults this name to `"watcher"`, which can be overridden by the `slf4jtoys.watcher.name` system property — this is what `WatcherExecutorController`/`WatcherTimerController` use by default, and what `WatcherServlet`/`WatcherJavaxServlet` fall back to when no `slf4jtoys.watcher.name` servlet init-param is configured.
 
 You can further customize this by adding prefixes and suffixes to the logger names for `INFO` and `TRACE` messages separately. This is configured via system properties like `slf4jtoys.watcher.message.prefix` and `slf4jtoys.watcher.data.prefix`.
 

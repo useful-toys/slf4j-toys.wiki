@@ -79,8 +79,8 @@ For detailed examples, see the specific use case documentation.
 ## See Also
 
 *   [Watcher Configuration](Watcher-configuration.md)
-*   [Use Case: Built-in Controllers for Simple Applications](Watcher-use-case-singleton.md)
+*   [Use Case: `WatcherExecutorController` / `WatcherTimerController` for Simple Applications](Watcher-use-case-controllers.md)
 *   [Use Case: Integration with Spring Boot](Watcher-use-case-spring-boot.md)
 *   [Use Case: Integration with Java EE / Jakarta EE](Watcher-use-case-javaee.md)
-*   [Use Case: On-Demand Monitoring with `WatcherServlet`](Watcher-use-case-servlet.md)
+*   [Use Case: On-Demand Monitoring with `WatcherServlet` / `WatcherJavaxServlet`](Watcher-use-case-servlet.md)
 *   [Advanced Logger Configuration](Watcher-logger-configuration.md)

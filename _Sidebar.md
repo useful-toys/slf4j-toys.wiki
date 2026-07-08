@@ -13,7 +13,7 @@
 
 * **[[Watcher|Watcher]]**
   * [[Configuration|Watcher-configuration]]
-  * [[Use Case: Singleton|Watcher-use-case-singleton]]
+  * [[Use Case: Controllers|Watcher-use-case-controllers]]
   * [[Use Case: JavaEE|Watcher-use-case-javaee]]
   * [[Use Case: Spring Boot|Watcher-use-case-spring-boot]]
   * [[Use Case: Servlet|Watcher-use-case-servlet]]
