@@ -46,7 +46,7 @@ To facilitate log analysis, especially in distributed environments, each `Watche
 
 * **`runtimeUuid`**: A unique identifier (UUID) generated once per JVM instance. This allows you to correlate all logs originating from the same application instance, which is essential when logs from multiple services or cluster nodes are aggregated.
 
-* **`count`**: A counter (`long`) that tracks the number of times the runtime status has been reported by a `Watcher` instance. This allows you to reliably order log messages chronologically.
+* **`count`**: A counter (`long`) that tracks the number of times the runtime status has been reported by a *single* `Watcher` instance. This allows you to reliably order log messages chronologically **for that instance**. Because each `Watcher` maintains its own counter, two distinct instances with the same name will produce interleaved sequences in the same logger. If your downstream analysis relies on a single ordered sequence per name, ensure only one `Watcher` instance uses that name.
 
 These fields are crucial for making sense of logs in a complex, multi-instance environment.
 

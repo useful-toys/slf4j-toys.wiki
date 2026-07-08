@@ -14,6 +14,11 @@ the same servlet instance are guarded by a non-blocking lock: if a collection is
 returns immediately with **HTTP 429 (Too Many Requests)** instead of queuing. Only one request per servlet instance
 performs the actual JMX collection at a time, so `Watcher.run()` never executes concurrently.
 
+Because each servlet owns its own watcher, it also maintains its own internal `position`/`count` sequence. If a servlet
+and another `Watcher` instance (for example, a `WatcherExecutorController`) use the same watcher name, the same logger
+will receive interleaved position sequences. Use a unique name per watcher instance when consumers rely on a single
+ordered sequence per name.
+
 By default the watcher is named after `WatcherConfig.name` (system property `slf4jtoys.watcher.name`, defaulting to
 `"watcher"`). You can override the name for this specific servlet mapping — independently of the global
 `WatcherConfig` default — via the `slf4jtoys.watcher.name` `<init-param>` in `web.xml`. All other watcher settings

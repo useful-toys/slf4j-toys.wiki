@@ -60,6 +60,10 @@ try (WatcherExecutorController controller = WatcherExecutorController.create()) 
 > **Note**: These controllers are excellent for simple cases. For container-managed environments like Java EE or
 > Spring, it's better to let the container manage the lifecycle of scheduled tasks — see the Java EE and Spring Boot
 > use cases.
+>
+> **Per-instance position sequence**: each controller owns its own `Watcher` instance and therefore its own internal
+> `position`/`count` sequence. Two controllers (or a controller and a servlet) that use the same watcher name will write
+> interleaved sequences to the same logger. Use a unique name per instance when consumers need a single ordered sequence.
 
 > **Migrating from `WatcherSingleton`**: `WatcherSingleton.startDefaultWatcherExecutor()` /
 > `startDefaultWatcherTimer()` (and their `stop*` counterparts) have been removed. Replace them with
