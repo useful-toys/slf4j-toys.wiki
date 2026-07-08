@@ -10,7 +10,9 @@ to trigger a health check on-demand via an HTTP GET request. This is useful for:
 
 Each servlet **creates and owns its own `Watcher` instance** during `init(ServletConfig)`. When the servlet's URL is
 accessed, it runs that instance, causing the current system status to be printed to the logs. Concurrent requests to
-the same servlet instance are serialized internally, so `Watcher.run()` never executes concurrently.
+the same servlet instance are guarded by a non-blocking lock: if a collection is already in progress, the new request
+returns immediately with **HTTP 429 (Too Many Requests)** instead of queuing. Only one request per servlet instance
+performs the actual JMX collection at a time, so `Watcher.run()` never executes concurrently.
 
 By default the watcher is named after `WatcherConfig.name` (system property `slf4jtoys.watcher.name`, defaulting to
 `"watcher"`). You can override the name for this specific servlet mapping — independently of the global
@@ -38,6 +40,16 @@ You can register the servlet in your application's `web.xml` deployment descript
 For a `javax.servlet` container, use `org.usefultoys.slf4j.watcher.WatcherJavaxServlet` as the `<servlet-class>`
 instead — the rest of the configuration, including the init-param, is identical.
 
+## HTTP Responses
+
+* **200 OK** — The watcher ran and the runtime state was logged.
+* **429 Too Many Requests** — Another request was already running the watcher on this servlet instance;
+  this request was skipped to avoid queuing servlet-container threads. Retry after the current collection
+  finishes (typically a few hundred milliseconds on application servers).
+* **500 Internal Server Error** — The watcher threw an exception while collecting state.
+
+The response body is intentionally generic so that no system metrics or stack traces are leaked over HTTP.
+
 ## :Warning: Security Warning
 
 **It is critical to protect this endpoint.** Exposing an application's internal status to the public can be a security
@@ -48,3 +60,21 @@ You should protect this servlet using the security mechanisms of your framework 
 * Requiring a specific user role (`<security-constraint>`).
 * Restricting access to specific IP addresses.
 * Placing it behind a firewall or API gateway that handles authentication and authorization.
+
+Example `web.xml` fragment using a `<security-constraint>`:
+
+```xml
+<security-constraint>
+    <web-resource-collection>
+        <web-resource-name>Watcher diagnostic endpoint</web-resource-name>
+        <url-pattern>/admin/health-check</url-pattern>
+    </web-resource-collection>
+    <auth-constraint>
+        <role-name>ADMIN</role-name>
+    </auth-constraint>
+</security-constraint>
+
+<security-role>
+    <role-name>ADMIN</role-name>
+</security-role>
+```
